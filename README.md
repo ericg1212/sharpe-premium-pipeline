@@ -11,7 +11,6 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 
 ![Builder Premium](https://img.shields.io/badge/Builder%20Premium-%2B92.0%25%20(directional)-22c55e?style=flat-square)
-![Spearman](https://img.shields.io/badge/Spearman%20%CF%81-%2B0.800%20(n%3D4)-0ea5e9?style=flat-square)
 ![Pipelines](https://img.shields.io/badge/Pipelines-4-brightgreen?style=flat-square)
 ![Tests](https://img.shields.io/badge/Tests-184-brightgreen?style=flat-square)
 ![Stocks](https://img.shields.io/badge/Universe-10%20Stocks-blue?style=flat-square)
@@ -36,7 +35,7 @@ Analysis of risk-adjusted returns (Jan 2023 – Q1 2026) across 10 major tech st
 
 **Builder Premium: +92.0%** — In this sample, companies building proprietary AI show a 92% higher average Sharpe ratio than those renting it through partnerships. Through Q1 2026 the premium narrowed from its peak during a software sector correction, but the direction held.
 
-Spearman rank correlation between AI% of capex and Sharpe ratio: **ρ = +0.800** across the four companies with AI-capex estimates (META, GOOGL, MSFT, AMZN; n = 4). Four points are descriptive only, and with only two to three stocks per tier the premium is a directional signal, not a statistically conclusive result.
+With only two to three stocks per tier, treat the premium as a directional signal, not a statistically conclusive result.
 
 Analysis frozen at Q1 2026 — confirmed through a software sector correction and elevated macro volatility. `data/exports/` holds that frozen run; re-running the backtest pulls newer months and changes the figures.
 
@@ -77,7 +76,7 @@ Daily prices for the 10-stock universe — the raw input for Sharpe ratio calcul
 - **S3 path:** `stocks/date={date}/{timestamp}.parquet`
 
 ### SEC EDGAR Pipeline (`edgar_pipeline/edgar_pipeline.py`)
-Authoritative capex from 10-K filings — what companies actually reported to regulators, not what they told analysts. The capex-efficiency and Spearman analysis currently uses the hand-set 2026 capex and AI% estimates in `config.py` (`AI_CAPEX`), not this feed.
+Authoritative capex from 10-K filings — what companies actually reported to regulators, not what they told analysts. The capex-efficiency analysis currently uses the hand-set 2026 capex and AI% estimates in `config.py` (`AI_CAPEX`), not this feed.
 - **Source:** SEC EDGAR Company Facts API (free, no auth beyond User-Agent header)
 - **Data:** Annual capex + revenue from 10-K filings for META, GOOGL, MSFT, AMZN
 - **Schedule:** Quarterly (Jan/Apr/Jul/Oct 1) — picks up each company's 10-K within 3 months
@@ -105,7 +104,6 @@ Pulls 3 years of monthly adjusted close prices and calculates:
 - Category-level averages across the AI value chain
 - Build vs. Rent premium (proprietary AI vs. partnership AI)
 - Capex efficiency (Sharpe per $B of AI spend, using the estimates in `config.py`)
-- Spearman rank correlation between AI% of capex and Sharpe ratio
 
 ## Design Decisions
 
@@ -113,7 +111,6 @@ Pulls 3 years of monthly adjusted close prices and calculates:
 |---|---|
 | **Parquet + Snappy on S3** | Columnar format for Athena pushdown; Snappy balances compression ratio and query speed for time-series financial data |
 | **Hive-style S3 partitions** | `symbol/date/series` partitioning lets Athena prune entire partitions — avoids full-bucket scans on daily queries |
-| **Spearman over Pearson** | Sharpe ratios and capex percentages aren't normally distributed. Spearman rank correlation is the right test for monotonic relationships on financial data |
 | **SEC EDGAR over earnings calls** | 10-K capex figures are audited and filed with regulators — not what companies told analysts. Authoritative source for historical capex; filings report no AI share, so AI% is a hand-set estimate in `config.py` |
 | **moto for AWS mocks** | Mocks at the HTTP layer, not the SDK layer — tests exercise the same code path that runs in production; no real AWS calls in CI |
 | **CeleryExecutor** | Parallel DAG execution across the 4 pipelines; LocalExecutor would serialize them on the same worker |
