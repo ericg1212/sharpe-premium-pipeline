@@ -15,6 +15,16 @@
 ![Tests](https://img.shields.io/badge/Tests-184-brightgreen?style=flat-square)
 ![Stocks](https://img.shields.io/badge/Universe-10%20Stocks-blue?style=flat-square)
 
+### 60-second review
+
+| | |
+|:--|:--|
+| **Problem** | Does building your own AI pay off in risk-adjusted returns versus buying it? |
+| **Result** | AI builders (META, GOOGL) averaged a 1.77 Sharpe ratio vs. 0.92 for integrators (MSFT, AMZN): +92%, Jan 2023–Q1 2026. Directional, 10-stock sample. |
+| **Stack** | Airflow (4 DAGs) · S3 · Glue · Athena · Power BI · Terraform |
+| **Verify** | 184 pytest tests (AWS mocked) · CI + CodeQL green · `pytest tests/` |
+
+
 **By [Eric Grynspan](https://www.linkedin.com/in/ericgrynspan/)** &nbsp;·&nbsp; [ericg1212.github.io](https://ericg1212.github.io)
 
 ---
@@ -290,3 +300,7 @@ make clean    # Remove __pycache__, logs, stopped containers
 **Eric Grynspan** — Data Engineer · Financial Services & Healthcare
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Eric%20Grynspan-0A66C2?style=flat-square)](https://www.linkedin.com/in/ericgrynspan/)
+
+---
+
+**More from Eric Grynspan** · Healthcare: [Cleared](https://github.com/ericg1212/agentic-rcm-pipeline) · [Denied](https://github.com/ericg1212/healthcare-claims-pipeline) · [Trust but Verify](https://github.com/ericg1212/ai-healthcare-pipeline) · Finance: [Sharpe Premium](https://github.com/ericg1212/sharpe-premium-pipeline) · [ericg1212.github.io](https://ericg1212.github.io/)
