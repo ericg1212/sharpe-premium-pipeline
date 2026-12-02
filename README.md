@@ -43,8 +43,6 @@ flowchart LR
 
 ## Builders Led Integrators in This Sample
 
-![Dashboard](docs/dashboard.png)
-
 Analysis of risk-adjusted returns (Jan 2023 – Q1 2026) across 10 major tech stocks shows an **AI value chain hierarchy** in Sharpe ratios:
 
 | Tier | Companies | Avg Sharpe | AI Strategy |
@@ -124,6 +122,10 @@ Pulls 3 years of monthly adjusted close prices and calculates:
 | **moto for AWS mocks** | Mocks at the HTTP layer, not the SDK layer — tests exercise the same code path that runs in production; no real AWS calls in CI |
 | **CeleryExecutor** | Parallel DAG execution across the 4 pipelines; LocalExecutor would serialize them on the same worker |
 | **Airflow 2.x pinned** | 3.x is a breaking provider-line rewrite, not a version bump. Advisories with 3.x-only fixes are triaged individually in CI (pip-audit ignore list, each documented) — the right call for a single-user local deployment; revisit at the next major platform change |
+
+## Results at a Glance
+
+![Sharpe premium dashboard](docs/dashboard.png)
 
 ## Stack
 
