@@ -24,16 +24,26 @@
 | **Stack** | Airflow (4 DAGs) · S3 · Glue · Athena · Power BI · Terraform |
 | **Verify** | 184 pytest tests (AWS mocked) · CI + CodeQL green · `pytest tests/` |
 
-![Results](docs/sharpe_results.png)
-
-
 **By [Eric Grynspan](https://www.linkedin.com/in/ericgrynspan/)** &nbsp;·&nbsp; [ericg1212.github.io](https://ericg1212.github.io)
 
 ---
 
 $650B in AI spend forecast for 2026 across Big Tech. The companies spending the most aren't earning the most — the premium flows to builders. This pipeline quantifies that relationship: in this 10-stock sample, proprietary AI builders show a **+92.0% higher average Sharpe ratio** than third-party integrators (directional, n = 10), derived from four Airflow pipelines ingesting market prices, SEC 10-K filings, and FRED macro indicators.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Data Sources<br/>Alpha Vantage · SEC EDGAR<br/>FRED · Yahoo Finance"] --> B["Apache Airflow<br/>Docker · 4 production DAGs"]
+    B --> C[("AWS S3<br/>Hive-partitioned<br/>symbol / date / series<br/>Parquet + Snappy")]
+    C --> D["AWS Glue<br/>Catalog + crawler"]
+    D --> E["AWS Athena<br/>Serverless SQL"]
+    E --> F["Power BI<br/>Sharpe premium dashboard"]
+```
+
 ## Builders Led Integrators in This Sample
+
+![Dashboard](docs/dashboard.png)
 
 Analysis of risk-adjusted returns (Jan 2023 – Q1 2026) across 10 major tech stocks shows an **AI value chain hierarchy** in Sharpe ratios:
 
@@ -64,19 +74,6 @@ Each month classified by FRED regime (GS10 vs. rolling mean, CPI YoY vs. 4%, UNR
 | Rising rates, high inflation | -0.481 | 23 |
 
 The negative regimes (23 months) reflect the 2022–2023 Fed tightening cycle — broad growth multiple compression, not an AI-specific signal. The **+92.0% is a through-the-cycle figure** across both compression and recovery.
-
-![Dashboard](docs/dashboard.png)
-
-## Architecture
-
-```mermaid
-flowchart LR
-    A["Data Sources<br/>Alpha Vantage · SEC EDGAR<br/>FRED · Yahoo Finance"] --> B["Apache Airflow<br/>Docker · 4 production DAGs"]
-    B --> C[("AWS S3<br/>Hive-partitioned<br/>symbol / date / series<br/>Parquet + Snappy")]
-    C --> D["AWS Glue<br/>Catalog + crawler"]
-    D --> E["AWS Athena<br/>Serverless SQL"]
-    E --> F["Power BI<br/>Sharpe premium dashboard"]
-```
 
 ## Pipelines
 
