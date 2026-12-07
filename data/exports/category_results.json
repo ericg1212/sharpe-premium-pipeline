@@ -1,37 +1,37 @@
 [
   {
     "category": "AI Builder",
-    "avg_return": 60.38,
-    "avg_volatility": 31.55,
-    "avg_sharpe": 1.772,
+    "avg_return": 10.78,
+    "avg_volatility": 17.96,
+    "avg_sharpe": 0.347,
     "stock_count": 2
   },
   {
     "category": "AI Integrator",
-    "avg_return": 27.32,
-    "avg_volatility": 24.56,
-    "avg_sharpe": 0.923,
+    "avg_return": 26.37,
+    "avg_volatility": 17.1,
+    "avg_sharpe": 1.283,
     "stock_count": 2
   },
   {
     "category": "Control",
-    "avg_return": 44.48,
-    "avg_volatility": 39.185,
-    "avg_sharpe": 1.04,
+    "avg_return": 35.06,
+    "avg_volatility": 17.605,
+    "avg_sharpe": 1.746,
     "stock_count": 2
   },
   {
     "category": "Infrastructure",
-    "avg_return": 132.71,
-    "avg_volatility": 44.23,
-    "avg_sharpe": 2.91,
+    "avg_return": 11.49,
+    "avg_volatility": 15.99,
+    "avg_sharpe": 0.437,
     "stock_count": 1
   },
   {
     "category": "Legacy Tech",
-    "avg_return": 15.273,
-    "avg_volatility": 37.533,
-    "avg_sharpe": 0.273,
+    "avg_return": 27.27,
+    "avg_volatility": 18.873,
+    "avg_sharpe": 1.176,
     "stock_count": 3
   }
 ]

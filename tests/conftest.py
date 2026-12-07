@@ -51,7 +51,7 @@ def s3_client(monkeypatch):
 
 @pytest.fixture
 def sample_monthly_prices():
-    """36 months of synthetic price data with known statistical properties."""
+    """36 months of generated price data with known statistical properties."""
     np.random.seed(42)
     dates = pd.date_range(start='2023-01-31', periods=37, freq='ME')
     # Start at $100, random walk with ~2% monthly return and ~8% monthly vol

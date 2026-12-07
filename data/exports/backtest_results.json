@@ -3,125 +3,113 @@
     "symbol": "NVDA",
     "category": "Infrastructure",
     "ai_strategy": "Sells AI hardware",
-    "annualized_return": 132.71,
-    "annualized_volatility": 44.23,
-    "sharpe_ratio": 2.91,
-    "max_drawdown": -21.6,
-    "months_analyzed": 39,
-    "start_date": "2022-12-01",
-    "end_date": "2026-03-01",
+    "annualized_return": 11.49,
+    "annualized_volatility": 15.99,
+    "sharpe_ratio": 0.437,
+    "max_drawdown": -9.51,
+    "months_analyzed": 36,
+    "start_date": "2022-12-31",
+    "end_date": "2025-12-31",
     "rolling_sharpe": [
       {
-        "date": "2023-12-01",
-        "rolling_sharpe_12m": 2.69
+        "date": "2023-12-31",
+        "rolling_sharpe_12m": 0.089
       },
       {
-        "date": "2024-01-01",
-        "rolling_sharpe_12m": 2.707
+        "date": "2024-01-31",
+        "rolling_sharpe_12m": 0.142
       },
       {
-        "date": "2024-02-01",
-        "rolling_sharpe_12m": 2.752
+        "date": "2024-02-29",
+        "rolling_sharpe_12m": 0.504
       },
       {
-        "date": "2024-03-01",
-        "rolling_sharpe_12m": 2.678
+        "date": "2024-03-31",
+        "rolling_sharpe_12m": 0.497
       },
       {
-        "date": "2024-04-01",
-        "rolling_sharpe_12m": 2.524
+        "date": "2024-04-30",
+        "rolling_sharpe_12m": 0.276
       },
       {
-        "date": "2024-05-01",
-        "rolling_sharpe_12m": 2.573
+        "date": "2024-05-31",
+        "rolling_sharpe_12m": 0.684
       },
       {
-        "date": "2024-06-01",
-        "rolling_sharpe_12m": 2.589
+        "date": "2024-06-30",
+        "rolling_sharpe_12m": 0.282
       },
       {
-        "date": "2024-07-01",
-        "rolling_sharpe_12m": 2.122
+        "date": "2024-07-31",
+        "rolling_sharpe_12m": 0.681
       },
       {
-        "date": "2024-08-01",
-        "rolling_sharpe_12m": 2.029
+        "date": "2024-08-31",
+        "rolling_sharpe_12m": 0.249
       },
       {
-        "date": "2024-09-01",
-        "rolling_sharpe_12m": 2.555
+        "date": "2024-09-30",
+        "rolling_sharpe_12m": 0.607
       },
       {
-        "date": "2024-10-01",
-        "rolling_sharpe_12m": 3.172
+        "date": "2024-10-31",
+        "rolling_sharpe_12m": 0.486
       },
       {
-        "date": "2024-11-01",
-        "rolling_sharpe_12m": 2.886
+        "date": "2024-11-30",
+        "rolling_sharpe_12m": 1.489
       },
       {
-        "date": "2024-12-01",
-        "rolling_sharpe_12m": 2.549
+        "date": "2024-12-31",
+        "rolling_sharpe_12m": 1.856
       },
       {
-        "date": "2025-01-01",
-        "rolling_sharpe_12m": 1.686
+        "date": "2025-01-31",
+        "rolling_sharpe_12m": 1.712
       },
       {
-        "date": "2025-02-01",
-        "rolling_sharpe_12m": 1.35
+        "date": "2025-02-28",
+        "rolling_sharpe_12m": 1.395
       },
       {
-        "date": "2025-03-01",
-        "rolling_sharpe_12m": 0.543
+        "date": "2025-03-31",
+        "rolling_sharpe_12m": 1.488
       },
       {
-        "date": "2025-04-01",
-        "rolling_sharpe_12m": 0.683
+        "date": "2025-04-30",
+        "rolling_sharpe_12m": 1.449
       },
       {
-        "date": "2025-05-01",
-        "rolling_sharpe_12m": 0.641
+        "date": "2025-05-31",
+        "rolling_sharpe_12m": 2.063
       },
       {
-        "date": "2025-06-01",
-        "rolling_sharpe_12m": 0.729
+        "date": "2025-06-30",
+        "rolling_sharpe_12m": 1.701
       },
       {
-        "date": "2025-07-01",
-        "rolling_sharpe_12m": 1.209
+        "date": "2025-07-31",
+        "rolling_sharpe_12m": 1.357
       },
       {
-        "date": "2025-08-01",
-        "rolling_sharpe_12m": 1.084
+        "date": "2025-08-31",
+        "rolling_sharpe_12m": 1.6
       },
       {
-        "date": "2025-09-01",
-        "rolling_sharpe_12m": 1.226
+        "date": "2025-09-30",
+        "rolling_sharpe_12m": 0.888
       },
       {
-        "date": "2025-10-01",
-        "rolling_sharpe_12m": 1.208
+        "date": "2025-10-31",
+        "rolling_sharpe_12m": 0.251
       },
       {
-        "date": "2025-11-01",
-        "rolling_sharpe_12m": 0.695
+        "date": "2025-11-30",
+        "rolling_sharpe_12m": 0.008
       },
       {
-        "date": "2025-12-01",
-        "rolling_sharpe_12m": 0.905
-      },
-      {
-        "date": "2026-01-01",
-        "rolling_sharpe_12m": 1.322
-      },
-      {
-        "date": "2026-02-01",
-        "rolling_sharpe_12m": 0.974
-      },
-      {
-        "date": "2026-03-01",
-        "rolling_sharpe_12m": 1.409
+        "date": "2025-12-31",
+        "rolling_sharpe_12m": -1.256
       }
     ]
   },
@@ -129,125 +117,113 @@
     "symbol": "META",
     "category": "AI Builder",
     "ai_strategy": "Proprietary (Llama, MTIA chips)",
-    "annualized_return": 71.28,
-    "annualized_volatility": 35.38,
-    "sharpe_ratio": 1.902,
-    "max_drawdown": -25.85,
-    "months_analyzed": 39,
-    "start_date": "2022-12-01",
-    "end_date": "2026-03-01",
+    "annualized_return": 11.87,
+    "annualized_volatility": 18.93,
+    "sharpe_ratio": 0.389,
+    "max_drawdown": -14.17,
+    "months_analyzed": 36,
+    "start_date": "2022-12-31",
+    "end_date": "2025-12-31",
     "rolling_sharpe": [
       {
-        "date": "2023-12-01",
-        "rolling_sharpe_12m": 3.708
+        "date": "2023-12-31",
+        "rolling_sharpe_12m": 0.191
       },
       {
-        "date": "2024-01-01",
-        "rolling_sharpe_12m": 3.768
+        "date": "2024-01-31",
+        "rolling_sharpe_12m": -0.037
       },
       {
-        "date": "2024-02-01",
-        "rolling_sharpe_12m": 3.545
+        "date": "2024-02-29",
+        "rolling_sharpe_12m": 0.576
       },
       {
-        "date": "2024-03-01",
-        "rolling_sharpe_12m": 2.961
+        "date": "2024-03-31",
+        "rolling_sharpe_12m": 0.068
       },
       {
-        "date": "2024-04-01",
-        "rolling_sharpe_12m": 1.807
+        "date": "2024-04-30",
+        "rolling_sharpe_12m": 0.573
       },
       {
-        "date": "2024-05-01",
-        "rolling_sharpe_12m": 1.77
+        "date": "2024-05-31",
+        "rolling_sharpe_12m": 1.095
       },
       {
-        "date": "2024-06-01",
-        "rolling_sharpe_12m": 1.76
+        "date": "2024-06-30",
+        "rolling_sharpe_12m": 0.751
       },
       {
-        "date": "2024-07-01",
-        "rolling_sharpe_12m": 1.22
+        "date": "2024-07-31",
+        "rolling_sharpe_12m": 1.154
       },
       {
-        "date": "2024-08-01",
-        "rolling_sharpe_12m": 1.805
+        "date": "2024-08-31",
+        "rolling_sharpe_12m": 1.225
       },
       {
-        "date": "2024-09-01",
-        "rolling_sharpe_12m": 2.061
+        "date": "2024-09-30",
+        "rolling_sharpe_12m": 1.505
       },
       {
-        "date": "2024-10-01",
-        "rolling_sharpe_12m": 2.013
+        "date": "2024-10-31",
+        "rolling_sharpe_12m": 1.429
       },
       {
-        "date": "2024-11-01",
-        "rolling_sharpe_12m": 1.779
+        "date": "2024-11-30",
+        "rolling_sharpe_12m": 0.597
       },
       {
-        "date": "2024-12-01",
-        "rolling_sharpe_12m": 1.59
+        "date": "2024-12-31",
+        "rolling_sharpe_12m": 0.439
       },
       {
-        "date": "2025-01-01",
-        "rolling_sharpe_12m": 1.707
+        "date": "2025-01-31",
+        "rolling_sharpe_12m": 0.889
       },
       {
-        "date": "2025-02-01",
-        "rolling_sharpe_12m": 1.116
+        "date": "2025-02-28",
+        "rolling_sharpe_12m": 0.36
       },
       {
-        "date": "2025-03-01",
-        "rolling_sharpe_12m": 0.565
+        "date": "2025-03-31",
+        "rolling_sharpe_12m": 0.067
       },
       {
-        "date": "2025-04-01",
-        "rolling_sharpe_12m": 0.833
+        "date": "2025-04-30",
+        "rolling_sharpe_12m": -0.508
       },
       {
-        "date": "2025-05-01",
-        "rolling_sharpe_12m": 1.031
+        "date": "2025-05-31",
+        "rolling_sharpe_12m": -1.443
       },
       {
-        "date": "2025-06-01",
-        "rolling_sharpe_12m": 1.159
+        "date": "2025-06-30",
+        "rolling_sharpe_12m": -1.173
       },
       {
-        "date": "2025-07-01",
-        "rolling_sharpe_12m": 1.531
+        "date": "2025-07-31",
+        "rolling_sharpe_12m": 0.037
       },
       {
-        "date": "2025-08-01",
-        "rolling_sharpe_12m": 1.083
+        "date": "2025-08-31",
+        "rolling_sharpe_12m": -0.371
       },
       {
-        "date": "2025-09-01",
-        "rolling_sharpe_12m": 0.79
+        "date": "2025-09-30",
+        "rolling_sharpe_12m": -0.299
       },
       {
-        "date": "2025-10-01",
-        "rolling_sharpe_12m": 0.429
+        "date": "2025-10-31",
+        "rolling_sharpe_12m": -0.269
       },
       {
-        "date": "2025-11-01",
-        "rolling_sharpe_12m": 0.394
+        "date": "2025-11-30",
+        "rolling_sharpe_12m": 0.306
       },
       {
-        "date": "2025-12-01",
-        "rolling_sharpe_12m": 0.392
-      },
-      {
-        "date": "2026-01-01",
-        "rolling_sharpe_12m": 0.154
-      },
-      {
-        "date": "2026-02-01",
-        "rolling_sharpe_12m": -0.042
-      },
-      {
-        "date": "2026-03-01",
-        "rolling_sharpe_12m": 0.02
+        "date": "2025-12-31",
+        "rolling_sharpe_12m": 0.498
       }
     ],
     "capex_2025_B": 72.2,
@@ -259,125 +235,113 @@
     "symbol": "GOOGL",
     "category": "AI Builder",
     "ai_strategy": "Proprietary (Gemini, TPUs)",
-    "annualized_return": 49.48,
-    "annualized_volatility": 27.72,
-    "sharpe_ratio": 1.641,
-    "max_drawdown": -24.2,
-    "months_analyzed": 39,
-    "start_date": "2022-12-01",
-    "end_date": "2026-03-01",
+    "annualized_return": 9.69,
+    "annualized_volatility": 16.99,
+    "sharpe_ratio": 0.305,
+    "max_drawdown": -18.77,
+    "months_analyzed": 36,
+    "start_date": "2022-12-31",
+    "end_date": "2025-12-31",
     "rolling_sharpe": [
       {
-        "date": "2023-12-01",
-        "rolling_sharpe_12m": 1.659
+        "date": "2023-12-31",
+        "rolling_sharpe_12m": 0.414
       },
       {
-        "date": "2024-01-01",
-        "rolling_sharpe_12m": 1.292
+        "date": "2024-01-31",
+        "rolling_sharpe_12m": 0.724
       },
       {
-        "date": "2024-02-01",
-        "rolling_sharpe_12m": 1.768
+        "date": "2024-02-29",
+        "rolling_sharpe_12m": 0.711
       },
       {
-        "date": "2024-03-01",
-        "rolling_sharpe_12m": 1.688
+        "date": "2024-03-31",
+        "rolling_sharpe_12m": 1.371
       },
       {
-        "date": "2024-04-01",
-        "rolling_sharpe_12m": 1.852
+        "date": "2024-04-30",
+        "rolling_sharpe_12m": 1.257
       },
       {
-        "date": "2024-05-01",
-        "rolling_sharpe_12m": 1.708
+        "date": "2024-05-31",
+        "rolling_sharpe_12m": 0.741
       },
       {
-        "date": "2024-06-01",
-        "rolling_sharpe_12m": 2.252
+        "date": "2024-06-30",
+        "rolling_sharpe_12m": 1.013
       },
       {
-        "date": "2024-07-01",
-        "rolling_sharpe_12m": 1.292
+        "date": "2024-07-31",
+        "rolling_sharpe_12m": 0.844
       },
       {
-        "date": "2024-08-01",
-        "rolling_sharpe_12m": 0.829
+        "date": "2024-08-31",
+        "rolling_sharpe_12m": 0.496
       },
       {
-        "date": "2024-09-01",
-        "rolling_sharpe_12m": 1.163
+        "date": "2024-09-30",
+        "rolling_sharpe_12m": 0.572
       },
       {
-        "date": "2024-10-01",
-        "rolling_sharpe_12m": 1.793
+        "date": "2024-10-31",
+        "rolling_sharpe_12m": 1.298
       },
       {
-        "date": "2024-11-01",
-        "rolling_sharpe_12m": 1.324
+        "date": "2024-11-30",
+        "rolling_sharpe_12m": 1.156
       },
       {
-        "date": "2024-12-01",
-        "rolling_sharpe_12m": 1.495
+        "date": "2024-12-31",
+        "rolling_sharpe_12m": 0.637
       },
       {
-        "date": "2025-01-01",
-        "rolling_sharpe_12m": 1.848
+        "date": "2025-01-31",
+        "rolling_sharpe_12m": -0.022
       },
       {
-        "date": "2025-02-01",
-        "rolling_sharpe_12m": 0.752
+        "date": "2025-02-28",
+        "rolling_sharpe_12m": 0.155
       },
       {
-        "date": "2025-03-01",
-        "rolling_sharpe_12m": 0.095
+        "date": "2025-03-31",
+        "rolling_sharpe_12m": 0.23
       },
       {
-        "date": "2025-04-01",
-        "rolling_sharpe_12m": -0.083
+        "date": "2025-04-30",
+        "rolling_sharpe_12m": 0.16
       },
       {
-        "date": "2025-05-01",
-        "rolling_sharpe_12m": -0.005
+        "date": "2025-05-31",
+        "rolling_sharpe_12m": 0.618
       },
       {
-        "date": "2025-06-01",
-        "rolling_sharpe_12m": -0.112
+        "date": "2025-06-30",
+        "rolling_sharpe_12m": 0.555
       },
       {
-        "date": "2025-07-01",
-        "rolling_sharpe_12m": 0.408
+        "date": "2025-07-31",
+        "rolling_sharpe_12m": 1.368
       },
       {
-        "date": "2025-08-01",
-        "rolling_sharpe_12m": 0.936
+        "date": "2025-08-31",
+        "rolling_sharpe_12m": 1.341
       },
       {
-        "date": "2025-09-01",
-        "rolling_sharpe_12m": 1.276
+        "date": "2025-09-30",
+        "rolling_sharpe_12m": 1.198
       },
       {
-        "date": "2025-10-01",
-        "rolling_sharpe_12m": 1.562
+        "date": "2025-10-31",
+        "rolling_sharpe_12m": 0.598
       },
       {
-        "date": "2025-11-01",
-        "rolling_sharpe_12m": 1.985
+        "date": "2025-11-30",
+        "rolling_sharpe_12m": -0.192
       },
       {
-        "date": "2025-12-01",
-        "rolling_sharpe_12m": 1.555
-      },
-      {
-        "date": "2026-01-01",
-        "rolling_sharpe_12m": 1.559
-      },
-      {
-        "date": "2026-02-01",
-        "rolling_sharpe_12m": 2.142
-      },
-      {
-        "date": "2026-03-01",
-        "rolling_sharpe_12m": 2.255
+        "date": "2025-12-31",
+        "rolling_sharpe_12m": -0.167
       }
     ],
     "capex_2025_B": 75.0,
@@ -389,125 +353,113 @@
     "symbol": "MSFT",
     "category": "AI Integrator",
     "ai_strategy": "Partnership (OpenAI)",
-    "annualized_return": 17.94,
-    "annualized_volatility": 22.34,
-    "sharpe_ratio": 0.624,
-    "max_drawdown": -30.21,
-    "months_analyzed": 39,
-    "start_date": "2022-12-01",
-    "end_date": "2026-03-01",
+    "annualized_return": 27.69,
+    "annualized_volatility": 18.7,
+    "sharpe_ratio": 1.24,
+    "max_drawdown": -12.97,
+    "months_analyzed": 36,
+    "start_date": "2022-12-31",
+    "end_date": "2025-12-31",
     "rolling_sharpe": [
       {
-        "date": "2023-12-01",
-        "rolling_sharpe_12m": 2.165
+        "date": "2023-12-31",
+        "rolling_sharpe_12m": 0.795
       },
       {
-        "date": "2024-01-01",
-        "rolling_sharpe_12m": 2.276
+        "date": "2024-01-31",
+        "rolling_sharpe_12m": 0.744
       },
       {
-        "date": "2024-02-01",
-        "rolling_sharpe_12m": 2.485
+        "date": "2024-02-29",
+        "rolling_sharpe_12m": 0.67
       },
       {
-        "date": "2024-03-01",
-        "rolling_sharpe_12m": 2.256
+        "date": "2024-03-31",
+        "rolling_sharpe_12m": 0.566
       },
       {
-        "date": "2024-04-01",
-        "rolling_sharpe_12m": 1.18
+        "date": "2024-04-30",
+        "rolling_sharpe_12m": 0.492
       },
       {
-        "date": "2024-05-01",
-        "rolling_sharpe_12m": 1.171
+        "date": "2024-05-31",
+        "rolling_sharpe_12m": 1.604
       },
       {
-        "date": "2024-06-01",
-        "rolling_sharpe_12m": 1.324
+        "date": "2024-06-30",
+        "rolling_sharpe_12m": 2.124
       },
       {
-        "date": "2024-07-01",
-        "rolling_sharpe_12m": 0.984
+        "date": "2024-07-31",
+        "rolling_sharpe_12m": 1.952
       },
       {
-        "date": "2024-08-01",
-        "rolling_sharpe_12m": 1.105
+        "date": "2024-08-31",
+        "rolling_sharpe_12m": 1.366
       },
       {
-        "date": "2024-09-01",
-        "rolling_sharpe_12m": 1.497
+        "date": "2024-09-30",
+        "rolling_sharpe_12m": 1.975
       },
       {
-        "date": "2024-10-01",
-        "rolling_sharpe_12m": 0.822
+        "date": "2024-10-31",
+        "rolling_sharpe_12m": 1.841
       },
       {
-        "date": "2024-11-01",
-        "rolling_sharpe_12m": 0.521
+        "date": "2024-11-30",
+        "rolling_sharpe_12m": 1.254
       },
       {
-        "date": "2024-12-01",
-        "rolling_sharpe_12m": 0.538
+        "date": "2024-12-31",
+        "rolling_sharpe_12m": 1.483
       },
       {
-        "date": "2025-01-01",
-        "rolling_sharpe_12m": 0.141
+        "date": "2025-01-31",
+        "rolling_sharpe_12m": 1.498
       },
       {
-        "date": "2025-02-01",
-        "rolling_sharpe_12m": -0.335
+        "date": "2025-02-28",
+        "rolling_sharpe_12m": 2.271
       },
       {
-        "date": "2025-03-01",
-        "rolling_sharpe_12m": -0.718
+        "date": "2025-03-31",
+        "rolling_sharpe_12m": 1.733
       },
       {
-        "date": "2025-04-01",
-        "rolling_sharpe_12m": -0.018
+        "date": "2025-04-30",
+        "rolling_sharpe_12m": 2.241
       },
       {
-        "date": "2025-05-01",
-        "rolling_sharpe_12m": 0.41
+        "date": "2025-05-31",
+        "rolling_sharpe_12m": 1.462
       },
       {
-        "date": "2025-06-01",
-        "rolling_sharpe_12m": 0.424
+        "date": "2025-06-30",
+        "rolling_sharpe_12m": 1.127
       },
       {
-        "date": "2025-07-01",
-        "rolling_sharpe_12m": 1.046
+        "date": "2025-07-31",
+        "rolling_sharpe_12m": 1.237
       },
       {
-        "date": "2025-08-01",
-        "rolling_sharpe_12m": 0.798
+        "date": "2025-08-31",
+        "rolling_sharpe_12m": 1.538
       },
       {
-        "date": "2025-09-01",
-        "rolling_sharpe_12m": 0.759
+        "date": "2025-09-30",
+        "rolling_sharpe_12m": 0.806
       },
       {
-        "date": "2025-10-01",
-        "rolling_sharpe_12m": 1.051
+        "date": "2025-10-31",
+        "rolling_sharpe_12m": 0.532
       },
       {
-        "date": "2025-11-01",
-        "rolling_sharpe_12m": 0.611
+        "date": "2025-11-30",
+        "rolling_sharpe_12m": 0.959
       },
       {
-        "date": "2025-12-01",
-        "rolling_sharpe_12m": 0.554
-      },
-      {
-        "date": "2026-01-01",
-        "rolling_sharpe_12m": 0.131
-      },
-      {
-        "date": "2026-02-01",
-        "rolling_sharpe_12m": -0.033
-      },
-      {
-        "date": "2026-03-01",
-        "rolling_sharpe_12m": -0.043
+        "date": "2025-12-31",
+        "rolling_sharpe_12m": 0.944
       }
     ],
     "capex_2025_B": 80.0,
@@ -519,125 +471,113 @@
     "symbol": "AMZN",
     "category": "AI Integrator",
     "ai_strategy": "Partnership (Anthropic)",
-    "annualized_return": 36.7,
-    "annualized_volatility": 26.78,
-    "sharpe_ratio": 1.221,
-    "max_drawdown": -22.41,
-    "months_analyzed": 39,
-    "start_date": "2022-12-01",
-    "end_date": "2026-03-01",
+    "annualized_return": 25.05,
+    "annualized_volatility": 15.5,
+    "sharpe_ratio": 1.326,
+    "max_drawdown": -8.04,
+    "months_analyzed": 36,
+    "start_date": "2022-12-31",
+    "end_date": "2025-12-31",
     "rolling_sharpe": [
       {
-        "date": "2023-12-01",
-        "rolling_sharpe_12m": 2.021
+        "date": "2023-12-31",
+        "rolling_sharpe_12m": 1.14
       },
       {
-        "date": "2024-01-01",
-        "rolling_sharpe_12m": 1.717
+        "date": "2024-01-31",
+        "rolling_sharpe_12m": 1.394
       },
       {
-        "date": "2024-02-01",
-        "rolling_sharpe_12m": 2.96
+        "date": "2024-02-29",
+        "rolling_sharpe_12m": 0.3
       },
       {
-        "date": "2024-03-01",
-        "rolling_sharpe_12m": 2.631
+        "date": "2024-03-31",
+        "rolling_sharpe_12m": 0.145
       },
       {
-        "date": "2024-04-01",
-        "rolling_sharpe_12m": 2.246
+        "date": "2024-04-30",
+        "rolling_sharpe_12m": 0.449
       },
       {
-        "date": "2024-05-01",
-        "rolling_sharpe_12m": 1.853
+        "date": "2024-05-31",
+        "rolling_sharpe_12m": 0.506
       },
       {
-        "date": "2024-06-01",
-        "rolling_sharpe_12m": 1.884
+        "date": "2024-06-30",
+        "rolling_sharpe_12m": 0.315
       },
       {
-        "date": "2024-07-01",
-        "rolling_sharpe_12m": 1.513
+        "date": "2024-07-31",
+        "rolling_sharpe_12m": 0.641
       },
       {
-        "date": "2024-08-01",
-        "rolling_sharpe_12m": 1.08
+        "date": "2024-08-31",
+        "rolling_sharpe_12m": 0.32
       },
       {
-        "date": "2024-09-01",
-        "rolling_sharpe_12m": 1.872
+        "date": "2024-09-30",
+        "rolling_sharpe_12m": 0.179
       },
       {
-        "date": "2024-10-01",
-        "rolling_sharpe_12m": 1.616
+        "date": "2024-10-31",
+        "rolling_sharpe_12m": 0.267
       },
       {
-        "date": "2024-11-01",
-        "rolling_sharpe_12m": 1.644
+        "date": "2024-11-30",
+        "rolling_sharpe_12m": 0.209
       },
       {
-        "date": "2024-12-01",
-        "rolling_sharpe_12m": 1.708
+        "date": "2024-12-31",
+        "rolling_sharpe_12m": 0.54
       },
       {
-        "date": "2025-01-01",
-        "rolling_sharpe_12m": 1.956
+        "date": "2025-01-31",
+        "rolling_sharpe_12m": 0.564
       },
       {
-        "date": "2025-02-01",
-        "rolling_sharpe_12m": 0.744
+        "date": "2025-02-28",
+        "rolling_sharpe_12m": 1.095
       },
       {
-        "date": "2025-03-01",
-        "rolling_sharpe_12m": 0.17
+        "date": "2025-03-31",
+        "rolling_sharpe_12m": 1.206
       },
       {
-        "date": "2025-04-01",
-        "rolling_sharpe_12m": 0.167
+        "date": "2025-04-30",
+        "rolling_sharpe_12m": 0.941
       },
       {
-        "date": "2025-05-01",
-        "rolling_sharpe_12m": 0.528
+        "date": "2025-05-31",
+        "rolling_sharpe_12m": 0.456
       },
       {
-        "date": "2025-06-01",
-        "rolling_sharpe_12m": 0.448
+        "date": "2025-06-30",
+        "rolling_sharpe_12m": 1.457
       },
       {
-        "date": "2025-07-01",
-        "rolling_sharpe_12m": 0.818
+        "date": "2025-07-31",
+        "rolling_sharpe_12m": 0.948
       },
       {
-        "date": "2025-08-01",
-        "rolling_sharpe_12m": 0.923
+        "date": "2025-08-31",
+        "rolling_sharpe_12m": 1.479
       },
       {
-        "date": "2025-09-01",
-        "rolling_sharpe_12m": 0.587
+        "date": "2025-09-30",
+        "rolling_sharpe_12m": 1.993
       },
       {
-        "date": "2025-10-01",
-        "rolling_sharpe_12m": 0.947
+        "date": "2025-10-31",
+        "rolling_sharpe_12m": 2.735
       },
       {
-        "date": "2025-11-01",
-        "rolling_sharpe_12m": 0.4
+        "date": "2025-11-30",
+        "rolling_sharpe_12m": 3.27
       },
       {
-        "date": "2025-12-01",
-        "rolling_sharpe_12m": 0.164
-      },
-      {
-        "date": "2026-01-01",
-        "rolling_sharpe_12m": -0.007
-      },
-      {
-        "date": "2026-02-01",
-        "rolling_sharpe_12m": -0.064
-      },
-      {
-        "date": "2026-03-01",
-        "rolling_sharpe_12m": 0.319
+        "date": "2025-12-31",
+        "rolling_sharpe_12m": 3.37
       }
     ],
     "capex_2025_B": 124.5,
@@ -649,125 +589,113 @@
     "symbol": "CRM",
     "category": "Legacy Tech",
     "ai_strategy": "AI features (Einstein)",
-    "annualized_return": 18.6,
-    "annualized_volatility": 36.44,
-    "sharpe_ratio": 0.401,
-    "max_drawdown": -45.01,
-    "months_analyzed": 39,
-    "start_date": "2022-12-01",
-    "end_date": "2026-03-01",
+    "annualized_return": 38.39,
+    "annualized_volatility": 19.33,
+    "sharpe_ratio": 1.753,
+    "max_drawdown": -12.67,
+    "months_analyzed": 36,
+    "start_date": "2022-12-31",
+    "end_date": "2025-12-31",
     "rolling_sharpe": [
       {
-        "date": "2023-12-01",
-        "rolling_sharpe_12m": 1.735
+        "date": "2023-12-31",
+        "rolling_sharpe_12m": 1.249
       },
       {
-        "date": "2024-01-01",
-        "rolling_sharpe_12m": 1.479
+        "date": "2024-01-31",
+        "rolling_sharpe_12m": 1.329
       },
       {
-        "date": "2024-02-01",
-        "rolling_sharpe_12m": 1.852
+        "date": "2024-02-29",
+        "rolling_sharpe_12m": 1.307
       },
       {
-        "date": "2024-03-01",
-        "rolling_sharpe_12m": 1.312
+        "date": "2024-03-31",
+        "rolling_sharpe_12m": 1.56
       },
       {
-        "date": "2024-04-01",
-        "rolling_sharpe_12m": 0.92
+        "date": "2024-04-30",
+        "rolling_sharpe_12m": 2.674
       },
       {
-        "date": "2024-05-01",
-        "rolling_sharpe_12m": 0.186
+        "date": "2024-05-31",
+        "rolling_sharpe_12m": 2.373
       },
       {
-        "date": "2024-06-01",
-        "rolling_sharpe_12m": 0.593
+        "date": "2024-06-30",
+        "rolling_sharpe_12m": 2.284
       },
       {
-        "date": "2024-07-01",
-        "rolling_sharpe_12m": 0.438
+        "date": "2024-07-31",
+        "rolling_sharpe_12m": 3.483
       },
       {
-        "date": "2024-08-01",
-        "rolling_sharpe_12m": 0.423
+        "date": "2024-08-31",
+        "rolling_sharpe_12m": 3.304
       },
       {
-        "date": "2024-09-01",
-        "rolling_sharpe_12m": 0.907
+        "date": "2024-09-30",
+        "rolling_sharpe_12m": 3.937
       },
       {
-        "date": "2024-10-01",
-        "rolling_sharpe_12m": 1.125
+        "date": "2024-10-31",
+        "rolling_sharpe_12m": 2.811
       },
       {
-        "date": "2024-11-01",
-        "rolling_sharpe_12m": 0.964
+        "date": "2024-11-30",
+        "rolling_sharpe_12m": 2.354
       },
       {
-        "date": "2024-12-01",
-        "rolling_sharpe_12m": 0.855
+        "date": "2024-12-31",
+        "rolling_sharpe_12m": 2.776
       },
       {
-        "date": "2025-01-01",
-        "rolling_sharpe_12m": 0.708
+        "date": "2025-01-31",
+        "rolling_sharpe_12m": 1.814
       },
       {
-        "date": "2025-02-01",
-        "rolling_sharpe_12m": -0.092
+        "date": "2025-02-28",
+        "rolling_sharpe_12m": 2.074
       },
       {
-        "date": "2025-03-01",
-        "rolling_sharpe_12m": -0.321
+        "date": "2025-03-31",
+        "rolling_sharpe_12m": 2.23
       },
       {
-        "date": "2025-04-01",
-        "rolling_sharpe_12m": 0.017
+        "date": "2025-04-30",
+        "rolling_sharpe_12m": 2.136
       },
       {
-        "date": "2025-05-01",
-        "rolling_sharpe_12m": 0.465
+        "date": "2025-05-31",
+        "rolling_sharpe_12m": 2.357
       },
       {
-        "date": "2025-06-01",
-        "rolling_sharpe_12m": 0.215
+        "date": "2025-06-30",
+        "rolling_sharpe_12m": 1.937
       },
       {
-        "date": "2025-07-01",
-        "rolling_sharpe_12m": -0.017
+        "date": "2025-07-31",
+        "rolling_sharpe_12m": 1.169
       },
       {
-        "date": "2025-08-01",
-        "rolling_sharpe_12m": 0.035
+        "date": "2025-08-31",
+        "rolling_sharpe_12m": 1.276
       },
       {
-        "date": "2025-09-01",
-        "rolling_sharpe_12m": -0.595
+        "date": "2025-09-30",
+        "rolling_sharpe_12m": 1.152
       },
       {
-        "date": "2025-10-01",
-        "rolling_sharpe_12m": -0.434
+        "date": "2025-10-31",
+        "rolling_sharpe_12m": 1.727
       },
       {
-        "date": "2025-11-01",
-        "rolling_sharpe_12m": -1.534
+        "date": "2025-11-30",
+        "rolling_sharpe_12m": 1.9
       },
       {
-        "date": "2025-12-01",
-        "rolling_sharpe_12m": -0.769
-      },
-      {
-        "date": "2026-01-01",
-        "rolling_sharpe_12m": -1.31
-      },
-      {
-        "date": "2026-02-01",
-        "rolling_sharpe_12m": -1.214
-      },
-      {
-        "date": "2026-03-01",
-        "rolling_sharpe_12m": -1.067
+        "date": "2025-12-31",
+        "rolling_sharpe_12m": 0.801
       }
     ]
   },
@@ -775,125 +703,113 @@
     "symbol": "ORCL",
     "category": "Legacy Tech",
     "ai_strategy": "Cloud/AI pivot",
-    "annualized_return": 31.48,
-    "annualized_volatility": 41.7,
-    "sharpe_ratio": 0.659,
-    "max_drawdown": -48.07,
-    "months_analyzed": 39,
-    "start_date": "2022-12-01",
-    "end_date": "2026-03-01",
+    "annualized_return": 10.11,
+    "annualized_volatility": 17.5,
+    "sharpe_ratio": 0.32,
+    "max_drawdown": -17.35,
+    "months_analyzed": 36,
+    "start_date": "2022-12-31",
+    "end_date": "2025-12-31",
     "rolling_sharpe": [
       {
-        "date": "2023-12-01",
-        "rolling_sharpe_12m": 0.944
+        "date": "2023-12-31",
+        "rolling_sharpe_12m": 1.037
       },
       {
-        "date": "2024-01-01",
-        "rolling_sharpe_12m": 0.877
+        "date": "2024-01-31",
+        "rolling_sharpe_12m": 1.127
       },
       {
-        "date": "2024-02-01",
-        "rolling_sharpe_12m": 0.923
+        "date": "2024-02-29",
+        "rolling_sharpe_12m": 1.018
       },
       {
-        "date": "2024-03-01",
-        "rolling_sharpe_12m": 1.083
+        "date": "2024-03-31",
+        "rolling_sharpe_12m": 0.26
       },
       {
-        "date": "2024-04-01",
-        "rolling_sharpe_12m": 0.644
+        "date": "2024-04-30",
+        "rolling_sharpe_12m": 0.728
       },
       {
-        "date": "2024-05-01",
-        "rolling_sharpe_12m": 0.388
+        "date": "2024-05-31",
+        "rolling_sharpe_12m": 0.768
       },
       {
-        "date": "2024-06-01",
-        "rolling_sharpe_12m": 0.578
+        "date": "2024-06-30",
+        "rolling_sharpe_12m": 0.856
       },
       {
-        "date": "2024-07-01",
-        "rolling_sharpe_12m": 0.588
+        "date": "2024-07-31",
+        "rolling_sharpe_12m": 0.981
       },
       {
-        "date": "2024-08-01",
-        "rolling_sharpe_12m": 0.546
+        "date": "2024-08-31",
+        "rolling_sharpe_12m": 1.08
       },
       {
-        "date": "2024-09-01",
-        "rolling_sharpe_12m": 1.455
+        "date": "2024-09-30",
+        "rolling_sharpe_12m": 0.958
       },
       {
-        "date": "2024-10-01",
-        "rolling_sharpe_12m": 1.487
+        "date": "2024-10-31",
+        "rolling_sharpe_12m": 1.05
       },
       {
-        "date": "2024-11-01",
-        "rolling_sharpe_12m": 1.44
+        "date": "2024-11-30",
+        "rolling_sharpe_12m": 1.466
       },
       {
-        "date": "2024-12-01",
-        "rolling_sharpe_12m": 1.413
+        "date": "2024-12-31",
+        "rolling_sharpe_12m": 1.323
       },
       {
-        "date": "2025-01-01",
-        "rolling_sharpe_12m": 1.3
+        "date": "2025-01-31",
+        "rolling_sharpe_12m": 0.916
       },
       {
-        "date": "2025-02-01",
-        "rolling_sharpe_12m": 1.215
+        "date": "2025-02-28",
+        "rolling_sharpe_12m": 0.871
       },
       {
-        "date": "2025-03-01",
-        "rolling_sharpe_12m": 0.374
+        "date": "2025-03-31",
+        "rolling_sharpe_12m": 0.598
       },
       {
-        "date": "2025-04-01",
-        "rolling_sharpe_12m": 0.665
+        "date": "2025-04-30",
+        "rolling_sharpe_12m": 0.695
       },
       {
-        "date": "2025-05-01",
-        "rolling_sharpe_12m": 0.977
+        "date": "2025-05-31",
+        "rolling_sharpe_12m": 0.572
       },
       {
-        "date": "2025-06-01",
-        "rolling_sharpe_12m": 1.09
+        "date": "2025-06-30",
+        "rolling_sharpe_12m": 0.341
       },
       {
-        "date": "2025-07-01",
-        "rolling_sharpe_12m": 1.435
+        "date": "2025-07-31",
+        "rolling_sharpe_12m": 0.943
       },
       {
-        "date": "2025-08-01",
-        "rolling_sharpe_12m": 1.112
+        "date": "2025-08-31",
+        "rolling_sharpe_12m": 0.192
       },
       {
-        "date": "2025-09-01",
-        "rolling_sharpe_12m": 1.155
+        "date": "2025-09-30",
+        "rolling_sharpe_12m": 0.277
       },
       {
-        "date": "2025-10-01",
-        "rolling_sharpe_12m": 1.036
+        "date": "2025-10-31",
+        "rolling_sharpe_12m": -0.102
       },
       {
-        "date": "2025-11-01",
-        "rolling_sharpe_12m": 0.359
+        "date": "2025-11-30",
+        "rolling_sharpe_12m": -0.81
       },
       {
-        "date": "2025-12-01",
-        "rolling_sharpe_12m": 0.476
-      },
-      {
-        "date": "2026-01-01",
-        "rolling_sharpe_12m": 0.164
-      },
-      {
-        "date": "2026-02-01",
-        "rolling_sharpe_12m": 0.011
-      },
-      {
-        "date": "2026-03-01",
-        "rolling_sharpe_12m": 0.297
+        "date": "2025-12-31",
+        "rolling_sharpe_12m": -1.107
       }
     ]
   },
@@ -901,125 +817,113 @@
     "symbol": "ADBE",
     "category": "Legacy Tech",
     "ai_strategy": "AI-disrupted (Firefly)",
-    "annualized_return": -4.26,
-    "annualized_volatility": 34.46,
-    "sharpe_ratio": -0.24,
-    "max_drawdown": -60.65,
-    "months_analyzed": 39,
-    "start_date": "2022-12-01",
-    "end_date": "2026-03-01",
+    "annualized_return": 33.31,
+    "annualized_volatility": 19.79,
+    "sharpe_ratio": 1.456,
+    "max_drawdown": -20.6,
+    "months_analyzed": 36,
+    "start_date": "2022-12-31",
+    "end_date": "2025-12-31",
     "rolling_sharpe": [
       {
-        "date": "2023-12-01",
-        "rolling_sharpe_12m": 1.703
+        "date": "2023-12-31",
+        "rolling_sharpe_12m": 1.182
       },
       {
-        "date": "2024-01-01",
-        "rolling_sharpe_12m": 1.535
+        "date": "2024-01-31",
+        "rolling_sharpe_12m": 0.891
       },
       {
-        "date": "2024-02-01",
-        "rolling_sharpe_12m": 1.706
+        "date": "2024-02-29",
+        "rolling_sharpe_12m": 1.235
       },
       {
-        "date": "2024-03-01",
-        "rolling_sharpe_12m": 0.856
+        "date": "2024-03-31",
+        "rolling_sharpe_12m": 1.381
       },
       {
-        "date": "2024-04-01",
-        "rolling_sharpe_12m": 0.635
+        "date": "2024-04-30",
+        "rolling_sharpe_12m": 2.295
       },
       {
-        "date": "2024-05-01",
-        "rolling_sharpe_12m": 0.217
+        "date": "2024-05-31",
+        "rolling_sharpe_12m": 1.895
       },
       {
-        "date": "2024-06-01",
-        "rolling_sharpe_12m": 0.396
+        "date": "2024-06-30",
+        "rolling_sharpe_12m": 1.571
       },
       {
-        "date": "2024-07-01",
-        "rolling_sharpe_12m": 0.075
+        "date": "2024-07-31",
+        "rolling_sharpe_12m": 1.153
       },
       {
-        "date": "2024-08-01",
-        "rolling_sharpe_12m": 0.121
+        "date": "2024-08-31",
+        "rolling_sharpe_12m": 1.249
       },
       {
-        "date": "2024-09-01",
-        "rolling_sharpe_12m": 0.092
+        "date": "2024-09-30",
+        "rolling_sharpe_12m": 0.82
       },
       {
-        "date": "2024-10-01",
-        "rolling_sharpe_12m": -0.228
+        "date": "2024-10-31",
+        "rolling_sharpe_12m": 1.193
       },
       {
-        "date": "2024-11-01",
-        "rolling_sharpe_12m": -0.441
+        "date": "2024-11-30",
+        "rolling_sharpe_12m": 0.935
       },
       {
-        "date": "2024-12-01",
-        "rolling_sharpe_12m": -0.72
+        "date": "2024-12-31",
+        "rolling_sharpe_12m": 0.649
       },
       {
-        "date": "2025-01-01",
-        "rolling_sharpe_12m": -0.869
+        "date": "2025-01-31",
+        "rolling_sharpe_12m": 0.723
       },
       {
-        "date": "2025-02-01",
-        "rolling_sharpe_12m": -0.623
+        "date": "2025-02-28",
+        "rolling_sharpe_12m": 1.035
       },
       {
-        "date": "2025-03-01",
-        "rolling_sharpe_12m": -0.681
+        "date": "2025-03-31",
+        "rolling_sharpe_12m": 1.656
       },
       {
-        "date": "2025-04-01",
-        "rolling_sharpe_12m": -0.527
+        "date": "2025-04-30",
+        "rolling_sharpe_12m": 1.479
       },
       {
-        "date": "2025-05-01",
-        "rolling_sharpe_12m": -0.119
+        "date": "2025-05-31",
+        "rolling_sharpe_12m": 1.285
       },
       {
-        "date": "2025-06-01",
-        "rolling_sharpe_12m": -1.345
+        "date": "2025-06-30",
+        "rolling_sharpe_12m": 1.615
       },
       {
-        "date": "2025-07-01",
-        "rolling_sharpe_12m": -1.58
+        "date": "2025-07-31",
+        "rolling_sharpe_12m": 1.61
       },
       {
-        "date": "2025-08-01",
-        "rolling_sharpe_12m": -1.805
+        "date": "2025-08-31",
+        "rolling_sharpe_12m": 1.324
       },
       {
-        "date": "2025-09-01",
-        "rolling_sharpe_12m": -1.52
+        "date": "2025-09-30",
+        "rolling_sharpe_12m": 1.635
       },
       {
-        "date": "2025-10-01",
-        "rolling_sharpe_12m": -1.385
+        "date": "2025-10-31",
+        "rolling_sharpe_12m": 1.679
       },
       {
-        "date": "2025-11-01",
-        "rolling_sharpe_12m": -2.168
+        "date": "2025-11-30",
+        "rolling_sharpe_12m": 1.323
       },
       {
-        "date": "2025-12-01",
-        "rolling_sharpe_12m": -1.105
-      },
-      {
-        "date": "2026-01-01",
-        "rolling_sharpe_12m": -1.474
-      },
-      {
-        "date": "2026-02-01",
-        "rolling_sharpe_12m": -1.823
-      },
-      {
-        "date": "2026-03-01",
-        "rolling_sharpe_12m": -1.718
+        "date": "2025-12-31",
+        "rolling_sharpe_12m": 2.608
       }
     ]
   },
@@ -1027,125 +931,113 @@
     "symbol": "AAPL",
     "category": "Control",
     "ai_strategy": "Late mover (Apple Intelligence)",
-    "annualized_return": 26.01,
-    "annualized_volatility": 20.84,
-    "sharpe_ratio": 1.056,
-    "max_drawdown": -19.71,
-    "months_analyzed": 39,
-    "start_date": "2022-12-01",
-    "end_date": "2026-03-01",
+    "annualized_return": 31.75,
+    "annualized_volatility": 18.29,
+    "sharpe_ratio": 1.49,
+    "max_drawdown": -13.64,
+    "months_analyzed": 36,
+    "start_date": "2022-12-31",
+    "end_date": "2025-12-31",
     "rolling_sharpe": [
       {
-        "date": "2023-12-01",
-        "rolling_sharpe_12m": 1.725
+        "date": "2023-12-31",
+        "rolling_sharpe_12m": 0.482
       },
       {
-        "date": "2024-01-01",
-        "rolling_sharpe_12m": 1.063
+        "date": "2024-01-31",
+        "rolling_sharpe_12m": 0.788
       },
       {
-        "date": "2024-02-01",
-        "rolling_sharpe_12m": 0.86
+        "date": "2024-02-29",
+        "rolling_sharpe_12m": 1.571
       },
       {
-        "date": "2024-03-01",
-        "rolling_sharpe_12m": 0.115
+        "date": "2024-03-31",
+        "rolling_sharpe_12m": 1.696
       },
       {
-        "date": "2024-04-01",
-        "rolling_sharpe_12m": -0.059
+        "date": "2024-04-30",
+        "rolling_sharpe_12m": 2.131
       },
       {
-        "date": "2024-05-01",
-        "rolling_sharpe_12m": 0.303
+        "date": "2024-05-31",
+        "rolling_sharpe_12m": 1.949
       },
       {
-        "date": "2024-06-01",
-        "rolling_sharpe_12m": 0.307
+        "date": "2024-06-30",
+        "rolling_sharpe_12m": 2.68
       },
       {
-        "date": "2024-07-01",
-        "rolling_sharpe_12m": 0.473
+        "date": "2024-07-31",
+        "rolling_sharpe_12m": 3.275
       },
       {
-        "date": "2024-08-01",
-        "rolling_sharpe_12m": 0.806
+        "date": "2024-08-31",
+        "rolling_sharpe_12m": 3.698
       },
       {
-        "date": "2024-09-01",
-        "rolling_sharpe_12m": 1.445
+        "date": "2024-09-30",
+        "rolling_sharpe_12m": 4.252
       },
       {
-        "date": "2024-10-01",
-        "rolling_sharpe_12m": 1.269
+        "date": "2024-10-31",
+        "rolling_sharpe_12m": 4.337
       },
       {
-        "date": "2024-11-01",
-        "rolling_sharpe_12m": 1.076
+        "date": "2024-11-30",
+        "rolling_sharpe_12m": 4.191
       },
       {
-        "date": "2024-12-01",
-        "rolling_sharpe_12m": 1.272
+        "date": "2024-12-31",
+        "rolling_sharpe_12m": 4.304
       },
       {
-        "date": "2025-01-01",
-        "rolling_sharpe_12m": 1.156
+        "date": "2025-01-31",
+        "rolling_sharpe_12m": 3.66
       },
       {
-        "date": "2025-02-01",
-        "rolling_sharpe_12m": 1.416
+        "date": "2025-02-28",
+        "rolling_sharpe_12m": 3.576
       },
       {
-        "date": "2025-03-01",
-        "rolling_sharpe_12m": 1.172
+        "date": "2025-03-31",
+        "rolling_sharpe_12m": 3.533
       },
       {
-        "date": "2025-04-01",
-        "rolling_sharpe_12m": 0.957
+        "date": "2025-04-30",
+        "rolling_sharpe_12m": 2.958
       },
       {
-        "date": "2025-05-01",
-        "rolling_sharpe_12m": 0.133
+        "date": "2025-05-31",
+        "rolling_sharpe_12m": 1.732
       },
       {
-        "date": "2025-06-01",
-        "rolling_sharpe_12m": -0.281
+        "date": "2025-06-30",
+        "rolling_sharpe_12m": 1.753
       },
       {
-        "date": "2025-07-01",
-        "rolling_sharpe_12m": -0.564
+        "date": "2025-07-31",
+        "rolling_sharpe_12m": 1.756
       },
       {
-        "date": "2025-08-01",
-        "rolling_sharpe_12m": -0.018
+        "date": "2025-08-31",
+        "rolling_sharpe_12m": 0.663
       },
       {
-        "date": "2025-09-01",
-        "rolling_sharpe_12m": 0.342
+        "date": "2025-09-30",
+        "rolling_sharpe_12m": 0.45
       },
       {
-        "date": "2025-10-01",
-        "rolling_sharpe_12m": 0.755
+        "date": "2025-10-31",
+        "rolling_sharpe_12m": 0.21
       },
       {
-        "date": "2025-11-01",
-        "rolling_sharpe_12m": 0.676
+        "date": "2025-11-30",
+        "rolling_sharpe_12m": 0.186
       },
       {
-        "date": "2025-12-01",
-        "rolling_sharpe_12m": 0.313
-      },
-      {
-        "date": "2026-01-01",
-        "rolling_sharpe_12m": 0.374
-      },
-      {
-        "date": "2026-02-01",
-        "rolling_sharpe_12m": 0.344
-      },
-      {
-        "date": "2026-03-01",
-        "rolling_sharpe_12m": 0.582
+        "date": "2025-12-31",
+        "rolling_sharpe_12m": 0.312
       }
     ]
   },
@@ -1153,125 +1045,113 @@
     "symbol": "TSLA",
     "category": "Control",
     "ai_strategy": "Autonomous driving / robotics",
-    "annualized_return": 62.95,
-    "annualized_volatility": 57.53,
-    "sharpe_ratio": 1.025,
-    "max_drawdown": -35.95,
-    "months_analyzed": 39,
-    "start_date": "2022-12-01",
-    "end_date": "2026-03-01",
+    "annualized_return": 38.37,
+    "annualized_volatility": 16.92,
+    "sharpe_ratio": 2.002,
+    "max_drawdown": -17.0,
+    "months_analyzed": 36,
+    "start_date": "2022-12-31",
+    "end_date": "2025-12-31",
     "rolling_sharpe": [
       {
-        "date": "2023-12-01",
-        "rolling_sharpe_12m": 1.324
+        "date": "2023-12-31",
+        "rolling_sharpe_12m": 1.443
       },
       {
-        "date": "2024-01-01",
-        "rolling_sharpe_12m": 0.348
+        "date": "2024-01-31",
+        "rolling_sharpe_12m": 1.499
       },
       {
-        "date": "2024-02-01",
-        "rolling_sharpe_12m": 0.177
+        "date": "2024-02-29",
+        "rolling_sharpe_12m": 2.719
       },
       {
-        "date": "2024-03-01",
-        "rolling_sharpe_12m": -0.051
+        "date": "2024-03-31",
+        "rolling_sharpe_12m": 2.918
       },
       {
-        "date": "2024-04-01",
-        "rolling_sharpe_12m": 0.383
+        "date": "2024-04-30",
+        "rolling_sharpe_12m": 1.844
       },
       {
-        "date": "2024-05-01",
-        "rolling_sharpe_12m": -0.097
+        "date": "2024-05-31",
+        "rolling_sharpe_12m": 2.324
       },
       {
-        "date": "2024-06-01",
-        "rolling_sharpe_12m": -0.508
+        "date": "2024-06-30",
+        "rolling_sharpe_12m": 2.462
       },
       {
-        "date": "2024-07-01",
-        "rolling_sharpe_12m": -0.15
+        "date": "2024-07-31",
+        "rolling_sharpe_12m": 1.822
       },
       {
-        "date": "2024-08-01",
-        "rolling_sharpe_12m": -0.237
+        "date": "2024-08-31",
+        "rolling_sharpe_12m": 0.955
       },
       {
-        "date": "2024-09-01",
-        "rolling_sharpe_12m": 0.26
+        "date": "2024-09-30",
+        "rolling_sharpe_12m": 0.48
       },
       {
-        "date": "2024-10-01",
-        "rolling_sharpe_12m": 0.599
+        "date": "2024-10-31",
+        "rolling_sharpe_12m": 0.442
       },
       {
-        "date": "2024-11-01",
-        "rolling_sharpe_12m": 0.819
+        "date": "2024-11-30",
+        "rolling_sharpe_12m": 0.643
       },
       {
-        "date": "2024-12-01",
-        "rolling_sharpe_12m": 1.028
+        "date": "2024-12-31",
+        "rolling_sharpe_12m": 1.087
       },
       {
-        "date": "2025-01-01",
-        "rolling_sharpe_12m": 1.71
+        "date": "2025-01-31",
+        "rolling_sharpe_12m": 1.18
       },
       {
-        "date": "2025-02-01",
-        "rolling_sharpe_12m": 0.825
+        "date": "2025-02-28",
+        "rolling_sharpe_12m": 1.153
       },
       {
-        "date": "2025-03-01",
-        "rolling_sharpe_12m": 0.854
+        "date": "2025-03-31",
+        "rolling_sharpe_12m": 1.308
       },
       {
-        "date": "2025-04-01",
-        "rolling_sharpe_12m": 0.927
+        "date": "2025-04-30",
+        "rolling_sharpe_12m": 1.538
       },
       {
-        "date": "2025-05-01",
-        "rolling_sharpe_12m": 1.31
+        "date": "2025-05-31",
+        "rolling_sharpe_12m": 1.635
       },
       {
-        "date": "2025-06-01",
-        "rolling_sharpe_12m": 0.974
+        "date": "2025-06-30",
+        "rolling_sharpe_12m": 1.309
       },
       {
-        "date": "2025-07-01",
-        "rolling_sharpe_12m": 0.669
+        "date": "2025-07-31",
+        "rolling_sharpe_12m": 1.463
       },
       {
-        "date": "2025-08-01",
-        "rolling_sharpe_12m": 0.939
+        "date": "2025-08-31",
+        "rolling_sharpe_12m": 2.266
       },
       {
-        "date": "2025-09-01",
-        "rolling_sharpe_12m": 1.047
+        "date": "2025-09-30",
+        "rolling_sharpe_12m": 3.079
       },
       {
-        "date": "2025-10-01",
-        "rolling_sharpe_12m": 1.17
+        "date": "2025-10-31",
+        "rolling_sharpe_12m": 3.317
       },
       {
-        "date": "2025-11-01",
-        "rolling_sharpe_12m": 0.578
+        "date": "2025-11-30",
+        "rolling_sharpe_12m": 3.266
       },
       {
-        "date": "2025-12-01",
-        "rolling_sharpe_12m": 0.372
-      },
-      {
-        "date": "2026-01-01",
-        "rolling_sharpe_12m": 0.288
-      },
-      {
-        "date": "2026-02-01",
-        "rolling_sharpe_12m": 0.8
-      },
-      {
-        "date": "2026-03-01",
-        "rolling_sharpe_12m": 0.908
+        "date": "2025-12-31",
+        "rolling_sharpe_12m": 3.128
       }
     ]
   }
