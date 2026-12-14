@@ -34,7 +34,7 @@ $650B in AI spend forecast for 2026 across Big Tech. The companies spending the 
 
 ```mermaid
 flowchart LR
-    A["Data Sources<br/>Alpha Vantage · SEC EDGAR<br/>FRED · Yahoo Finance"] --> B["Apache Airflow<br/>Docker · 4 production DAGs"]
+    A["Data Sources<br/>Alpha Vantage · SEC EDGAR<br/>FRED · Yahoo Finance"] --> B["Apache Airflow<br/>Docker · 4 DAGs"]
     B --> C[("AWS S3<br/>Hive-partitioned<br/>symbol / date / series<br/>Parquet + Snappy")]
     C --> D["AWS Glue<br/>Catalog tables (Terraform)"]
     D --> E["AWS Athena<br/>Serverless SQL"]
