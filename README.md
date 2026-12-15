@@ -1,8 +1,8 @@
 # Sharpe Premium: Own the Model, Own the Returns
 
-[![CI](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml) [![CodeQL](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml) ![Builder Premium](https://img.shields.io/badge/Builder%20Premium-%2B92.0%25%20(directional)-22c55e?style=flat-square) ![Tests](https://img.shields.io/badge/Tests-184-brightgreen?style=flat-square)
+[![CI](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml) [![CodeQL](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml) ![Builder Premium](https://img.shields.io/badge/Builder%20Premium-%2B92.0%25%20(directional)-22c55e?style=flat-square) ![Tests](https://img.shields.io/badge/Tests-184-brightgreen?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.12-3B4656?style=flat-square) ![Airflow](https://img.shields.io/badge/Airflow-5%20DAGs-3B4656?style=flat-square) ![AWS](https://img.shields.io/badge/AWS-S3%20·%20Glue%20·%20Athena-3B4656?style=flat-square) ![Terraform](https://img.shields.io/badge/Terraform-IaC-3B4656?style=flat-square) ![License](https://img.shields.io/badge/License-MIT-3B4656?style=flat-square)
 
-### 60-second review
+### At a glance
 
 | | |
 |:--|:--|
