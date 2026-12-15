@@ -15,10 +15,6 @@
 
 ![Sharpe premium results](docs/results_card.png)
 
----
-
-$650B in AI spend forecast for 2026 across Big Tech. The companies spending the most aren't earning the most — the premium flows to builders. This pipeline quantifies that relationship: in this 10-stock sample, proprietary AI builders show a **+92.0% higher average Sharpe ratio** than third-party integrators (directional, n = 10), derived from four Airflow pipelines ingesting market prices, SEC 10-K filings, and FRED macro indicators.
-
 ## Architecture
 
 ```mermaid
@@ -39,7 +35,10 @@ flowchart LR
     class F out
 ```
 
-![Sharpe Premium pipeline flow: sources, orchestrate, lake, answer](docs/pipeline_flow.png)
+### How it works
+
+$650B in AI spend forecast for 2026 across Big Tech. The companies spending the most aren't earning the most — the premium flows to builders. This pipeline quantifies that relationship: in this 10-stock sample, proprietary AI builders show a **+92.0% higher average Sharpe ratio** than third-party integrators (directional, n = 10), derived from four Airflow pipelines ingesting market prices, SEC 10-K filings, and FRED macro indicators.
+
 
 ## Builders Led Integrators in This Sample
 
