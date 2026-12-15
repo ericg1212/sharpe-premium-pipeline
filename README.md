@@ -300,7 +300,7 @@ make clean    # Remove __pycache__, logs, stopped containers
 
 ## Author
 
-**Eric B. Grynspan** — Data Engineer · Healthcare Claims & Financial Data
+**Eric B. Grynspan** — Data Engineer · Healthcare & Financial Data
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Eric%20Grynspan-0A66C2?style=flat-square)](https://www.linkedin.com/in/ericgrynspan/)
 
