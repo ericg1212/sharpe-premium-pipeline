@@ -13,7 +13,7 @@
 
 **By [Eric Grynspan](https://www.linkedin.com/in/ericgrynspan/)** &nbsp;·&nbsp; [ericg1212.github.io](https://ericg1212.github.io/)
 
-![Sharpe premium dashboard](docs/dashboard.png)
+![Sharpe premium results](docs/results_card.png)
 
 ---
 
@@ -31,6 +31,12 @@ flowchart LR
 ```
 
 ## Builders Led Integrators in This Sample
+
+<details><summary>Power BI dashboard (full view)</summary>
+
+![Sharpe premium dashboard](docs/dashboard.png)
+
+</details>
 
 Analysis of risk-adjusted returns (Jan 2023 – Q1 2026) across 10 major tech stocks shows an **AI value chain hierarchy** in Sharpe ratios:
 
@@ -201,7 +207,7 @@ sharpe-premium-pipeline/
 │   ├── finance_utils.py               # Pure finance functions: Sharpe, drawdown, beta
 │   └── macro_regime_analysis.py       # Regime classification + builder premium by macro regime
 ├── data/exports/                      # Generated analysis CSVs/JSON — Power BI sources
-├── docs/                              # dashboard.png
+├── docs/                              # dashboard.png, results_card.png
 ├── edgar_pipeline/                    # (ingest)
 │   └── edgar_pipeline.py             # Airflow DAG: SEC 10-K capex + revenue
 ├── fred_pipeline/                     # (ingest)
