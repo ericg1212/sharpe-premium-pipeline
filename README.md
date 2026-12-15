@@ -8,7 +8,7 @@
 |:--|:--|
 | **Problem** | Does building your own AI pay off in risk-adjusted returns versus buying it? |
 | **Result** | AI builders (META, GOOGL) averaged a 1.77 Sharpe ratio vs. 0.92 for integrators (MSFT, AMZN): +92% over three years of market data. Directional, 10-stock sample. |
-| **Stack** | Airflow (4 DAGs) · S3 · Glue · Athena · Power BI · Terraform |
+| **Stack** | Airflow (5 DAGs) · S3 · Glue · Athena · Power BI · Terraform |
 | **Verify** | 184 pytest tests (AWS mocked) · CI + CodeQL green · `pytest tests/` |
 
 **By [Eric B. Grynspan](https://www.linkedin.com/in/ericgrynspan/)** &nbsp;·&nbsp; [ericg1212.github.io](https://ericg1212.github.io/)
@@ -23,13 +23,13 @@ $650B in AI spend forecast for 2026 across Big Tech. The companies spending the 
 
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"curve":"basis","nodeSpacing":18,"rankSpacing":24,"padding":6,"diagramPadding":4},"themeVariables":{"fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","fontSize":"13px","textColor":"#E8EEF6","primaryTextColor":"#E8EEF6","lineColor":"#8FA3BF","edgeLabelBackground":"#16263D","clusterBkg":"#0F1B2D","clusterBorder":"#33475F","titleColor":"#E8EEF6"}}}%%
-flowchart TB
+flowchart LR
     classDef src fill:#16263D,stroke:#56B4E9,stroke-width:2px,color:#E8EEF6
     classDef proc fill:#16263D,stroke:#009E73,stroke-width:2px,color:#E8EEF6
     classDef ai fill:#16263D,stroke:#E69F00,stroke-width:2px,color:#E8EEF6
     classDef out fill:#16263D,stroke:#D55E00,stroke-width:2px,color:#E8EEF6
     classDef orch fill:#16263D,stroke:#8FA3BF,stroke-width:1.5px,stroke-dasharray:4 3,color:#E8EEF6
-    A["Alpha Vantage · SEC EDGAR<br/>FRED · Yahoo Finance"] --> B["Airflow<br/>4 DAGs"]
+    A["Alpha Vantage · SEC EDGAR<br/>FRED · Yahoo Finance"] --> B["Airflow<br/>5 DAGs"]
     B --> C[("S3<br/>Parquet, Hive-partitioned")]
     C --> D["Glue catalog<br/>Terraform"] --> E["Athena<br/>serverless SQL"] --> F["Power BI<br/>dashboard"]
 
