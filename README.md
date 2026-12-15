@@ -39,6 +39,8 @@ flowchart TB
     class F out
 ```
 
+![Sharpe Premium pipeline flow: sources, orchestrate, lake, answer](docs/pipeline_flow.png)
+
 ## Builders Led Integrators in This Sample
 
 <details><summary>Power BI dashboard (full view)</summary>
