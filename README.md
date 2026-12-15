@@ -21,6 +21,8 @@ $650B in AI spend forecast for 2026 across Big Tech. The companies spending the 
 
 ## Architecture
 
+<details><summary>Detailed architecture (diagram)</summary>
+
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"curve":"basis","nodeSpacing":18,"rankSpacing":24,"padding":6,"diagramPadding":4},"themeVariables":{"fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","fontSize":"13px","textColor":"#E8EEF6","primaryTextColor":"#E8EEF6","lineColor":"#8FA3BF","edgeLabelBackground":"#16263D","clusterBkg":"#0F1B2D","clusterBorder":"#33475F","titleColor":"#E8EEF6"}}}%%
 flowchart TB
@@ -38,6 +40,8 @@ flowchart TB
     class C,D,E proc
     class F out
 ```
+
+</details>
 
 ![Sharpe Premium pipeline flow: sources, orchestrate, lake, answer](docs/pipeline_flow.png)
 
