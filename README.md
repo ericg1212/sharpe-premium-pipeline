@@ -1,19 +1,6 @@
 # Sharpe Premium: Own the Model, Own the Returns
 
-[![CI](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml)
-[![Release](https://img.shields.io/github/v/release/ericg1212/sharpe-premium-pipeline?style=flat-square)](https://github.com/ericg1212/sharpe-premium-pipeline/releases)
-![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square)
-![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square)
-![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
-
-![Builder Premium](https://img.shields.io/badge/Builder%20Premium-%2B92.0%25%20(directional)-22c55e?style=flat-square)
-![Pipelines](https://img.shields.io/badge/Pipelines-4-brightgreen?style=flat-square)
-![Tests](https://img.shields.io/badge/Tests-184-brightgreen?style=flat-square)
-![Stocks](https://img.shields.io/badge/Universe-10%20Stocks-blue?style=flat-square)
+[![CI](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml) [![CodeQL](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml) ![Builder Premium](https://img.shields.io/badge/Builder%20Premium-%2B92.0%25%20(directional)-22c55e?style=flat-square) ![Tests](https://img.shields.io/badge/Tests-184-brightgreen?style=flat-square)
 
 ### 60-second review
 
@@ -25,6 +12,8 @@
 | **Verify** | 184 pytest tests (AWS mocked) · CI + CodeQL green · `pytest tests/` |
 
 **By [Eric Grynspan](https://www.linkedin.com/in/ericgrynspan/)** &nbsp;·&nbsp; [ericg1212.github.io](https://ericg1212.github.io/)
+
+![Sharpe premium dashboard](docs/dashboard.png)
 
 ---
 
@@ -123,11 +112,9 @@ Pulls 3 years of monthly adjusted close prices and calculates:
 | **CeleryExecutor** | Parallel DAG execution across the 4 pipelines; LocalExecutor would serialize them on the same worker |
 | **Airflow 2.x pinned** | 3.x is a breaking provider-line rewrite, not a version bump. Advisories with 3.x-only fixes are triaged individually in CI (pip-audit ignore list, each documented) — the right call for a single-user local deployment; revisit at the next major platform change |
 
-## Results at a Glance
-
-![Sharpe premium dashboard](docs/dashboard.png)
-
 ## Stack
+
+[![Release](https://img.shields.io/github/v/release/ericg1212/sharpe-premium-pipeline?style=flat-square)](https://github.com/ericg1212/sharpe-premium-pipeline/releases) ![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square) ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square) ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white) ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 
 | Layer | Technology | Role |
 |---|---|---|
