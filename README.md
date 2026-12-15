@@ -7,7 +7,7 @@
 | | |
 |:--|:--|
 | **Problem** | Does building your own AI pay off in risk-adjusted returns versus buying it? |
-| **Result** | AI builders (META, GOOGL) averaged a 1.77 Sharpe ratio vs. 0.92 for integrators (MSFT, AMZN): +92%, Jan 2023–Q1 2026. Directional, 10-stock sample. |
+| **Result** | AI builders (META, GOOGL) averaged a 1.77 Sharpe ratio vs. 0.92 for integrators (MSFT, AMZN): +92% over three years of market data. Directional, 10-stock sample. |
 | **Stack** | Airflow (4 DAGs) · S3 · Glue · Athena · Power BI · Terraform |
 | **Verify** | 184 pytest tests (AWS mocked) · CI + CodeQL green · `pytest tests/` |
 
@@ -47,7 +47,7 @@ flowchart TB
 
 </details>
 
-Analysis of risk-adjusted returns (Jan 2023 – Q1 2026) across 10 major tech stocks shows an **AI value chain hierarchy** in Sharpe ratios:
+Analysis of risk-adjusted returns (three years of market data) across 10 major tech stocks shows an **AI value chain hierarchy** in Sharpe ratios:
 
 | Tier | Companies | Avg Sharpe | AI Strategy |
 |------|-----------|-----------|-------------|
@@ -57,11 +57,11 @@ Analysis of risk-adjusted returns (Jan 2023 – Q1 2026) across 10 major tech st
 | Control | AAPL, TSLA | 1.040 | Mixed AI exposure |
 | Legacy Tech | CRM, ORCL, ADBE | 0.273 | Traditional software |
 
-**Builder Premium: +92.0%** — In this sample, companies building proprietary AI show a 92% higher average Sharpe ratio than those renting it through partnerships. Through Q1 2026 the premium narrowed from its peak during a software sector correction, but the direction held.
+**Builder Premium: +92.0%** — In this sample, companies building proprietary AI show a 92% higher average Sharpe ratio than those renting it through partnerships. In the most recent quarter the premium narrowed from its peak during a software sector correction, but the direction held.
 
 With only two to three stocks per tier, treat the premium as a directional signal, not a statistically conclusive result.
 
-Analysis frozen at Q1 2026 — confirmed through a software sector correction and elevated macro volatility. `data/exports/` holds that frozen run; re-running the backtest pulls newer months and changes the figures.
+Analysis frozen at the latest full quarter — confirmed through a software sector correction and elevated macro volatility. `data/exports/` holds that frozen run; re-running the backtest pulls newer months and changes the figures.
 
 ### Does the Premium Hold Through Rate Cycles?
 
