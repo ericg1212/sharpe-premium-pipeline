@@ -11,7 +11,7 @@
 | **Stack** | Airflow (4 DAGs) · S3 · Glue · Athena · Power BI · Terraform |
 | **Verify** | 184 pytest tests (AWS mocked) · CI + CodeQL green · `pytest tests/` |
 
-**By [Eric Grynspan](https://www.linkedin.com/in/ericgrynspan/)** &nbsp;·&nbsp; [ericg1212.github.io](https://ericg1212.github.io/)
+**By [Eric B. Grynspan](https://www.linkedin.com/in/ericgrynspan/)** &nbsp;·&nbsp; [ericg1212.github.io](https://ericg1212.github.io/)
 
 ![Sharpe premium results](docs/results_card.png)
 
@@ -291,10 +291,10 @@ make clean    # Remove __pycache__, logs, stopped containers
 
 ## Author
 
-**Eric Grynspan** — Data Engineer · Healthcare & Fintech
+**Eric B. Grynspan** — Data Engineer · Healthcare Claims & Financial Data
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Eric%20Grynspan-0A66C2?style=flat-square)](https://www.linkedin.com/in/ericgrynspan/)
 
 ---
 
-**More from Eric Grynspan** · Healthcare: [Cleared](https://github.com/ericg1212/agentic-rcm-pipeline) · [Denied](https://github.com/ericg1212/healthcare-claims-pipeline) · [Trust but Verify](https://github.com/ericg1212/ai-healthcare-pipeline) · Finance: **Sharpe Premium** · [ericg1212.github.io](https://ericg1212.github.io/)
+**More from Eric B. Grynspan** · Healthcare: [Cleared](https://github.com/ericg1212/agentic-rcm-pipeline) · [Denied](https://github.com/ericg1212/healthcare-claims-pipeline) · [Trust but Verify](https://github.com/ericg1212/ai-healthcare-pipeline) · Finance: **Sharpe Premium** · [ericg1212.github.io](https://ericg1212.github.io/)
