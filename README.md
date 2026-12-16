@@ -1,6 +1,6 @@
 # Sharpe Premium: Own the Model, Own the Returns
 
-[![CI](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml) [![CodeQL](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml) ![Builder Premium](https://img.shields.io/badge/Builder%20Premium-%2B92.0%25%20(directional)-22c55e?style=flat-square) ![Tests](https://img.shields.io/badge/Tests-184-brightgreen?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.12-3B4656?style=flat-square) ![Airflow](https://img.shields.io/badge/Airflow-5%20DAGs-3B4656?style=flat-square) ![AWS](https://img.shields.io/badge/AWS-S3%20·%20Glue%20·%20Athena-3B4656?style=flat-square) ![Terraform](https://img.shields.io/badge/Terraform-IaC-3B4656?style=flat-square) ![License](https://img.shields.io/badge/License-MIT-3B4656?style=flat-square)
+[![CI](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml) [![CodeQL](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml) ![Builder Premium](https://img.shields.io/badge/Builder%20Premium-%2B92.0%25%20(directional)-009E73?style=flat-square) ![Tests](https://img.shields.io/badge/Tests-184-0072B2?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.12-E69F00?style=flat-square&logo=python&logoColor=white) ![Airflow](https://img.shields.io/badge/Airflow-5%20DAGs-D55E00?style=flat-square&logo=apacheairflow&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-S3%20·%20Glue%20·%20Athena-56B4E9?style=flat-square) ![Terraform](https://img.shields.io/badge/Terraform-IaC-CC79A7?style=flat-square&logo=terraform&logoColor=white) ![License](https://img.shields.io/badge/License-MIT-000000?style=flat-square)
 
 ### At a glance
 
@@ -129,8 +129,6 @@ Pulls 3 years of monthly adjusted close prices and calculates:
 | **Airflow 2.x pinned** | 3.x is a breaking provider-line rewrite, not a version bump. Advisories with 3.x-only fixes are triaged individually in CI (pip-audit ignore list, each documented) — the right call for a single-user local deployment; revisit at the next major platform change |
 
 ## Stack
-
-[![Release](https://img.shields.io/github/v/release/ericg1212/sharpe-premium-pipeline?style=flat-square)](https://github.com/ericg1212/sharpe-premium-pipeline/releases) ![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square) ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square) ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white) ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 
 | Layer | Technology | Role |
 |---|---|---|
