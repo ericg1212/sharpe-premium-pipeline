@@ -37,7 +37,7 @@ flowchart LR
 
 ### How it works
 
-$650B in AI spend forecast for 2026 across Big Tech. The companies spending the most aren't earning the most — the premium flows to builders. This pipeline quantifies that relationship: in this 10-stock sample, proprietary AI builders show a **+92.0% higher average Sharpe ratio** than third-party integrators (directional, n = 10), derived from four Airflow pipelines ingesting market prices, SEC 10-K filings, and FRED macro indicators.
+$650B in AI spend forecast for 2026 across Big Tech. The companies spending the most aren't earning the most — the premium flows to builders. This pipeline quantifies that relationship: in this 10-stock sample, proprietary AI builders show a **+92.0% higher average Sharpe ratio** than third-party integrators (directional, n = 10), derived from five Airflow DAGs: three ingest market prices, SEC 10-K filings, and FRED macro indicators; one runs the analysis and one monitors the pipeline.
 
 
 ## Builders Led Integrators in This Sample
