@@ -7,7 +7,7 @@
 | | |
 |:--|:--|
 | **Problem** | Does building your own AI pay off in risk-adjusted returns versus buying it? |
-| **Result** | AI builders (META, GOOGL) averaged a 1.77 Sharpe ratio vs. 0.92 for integrators (MSFT, AMZN): +92% over three years of market data (directional). |
+| **Result** | AI builders (META, GOOGL) averaged a 1.77 Sharpe ratio vs. 0.92 for integrators (MSFT, AMZN): +92% over three years of market data (two companies per group). |
 | **Stack** | Airflow (5 DAGs) · S3 · Glue · Athena · Power BI · Terraform |
 | **Verify** | 184 pytest tests (AWS mocked) · CI + CodeQL green · `pytest tests/` |
 
@@ -37,7 +37,7 @@ flowchart LR
 
 ### How it works
 
-$650B in AI spend forecast for 2026 across Big Tech. The companies spending the most aren't earning the most — the premium flows to builders. This pipeline quantifies that relationship: in this 10-stock sample, proprietary AI builders show a **+92.0% higher average Sharpe ratio** than third-party integrators (directional, n = 10), derived from five Airflow DAGs: three ingest market prices, SEC 10-K filings, and FRED macro indicators; one runs the analysis and one monitors the pipeline.
+This pipeline measures risk-adjusted returns across a defined 10-stock AI value chain. The two proprietary-model builders (META, GOOGL) averaged a 1.77 Sharpe ratio against 0.92 for the two partnership-led integrators (MSFT, AMZN), a **92% higher average** over three years of market data, computed by five Airflow DAGs: three ingest market prices, SEC 10-K filings, and FRED macro indicators; one runs the analysis and one monitors the pipeline.
 
 
 ## Builders Led Integrators in This Sample
