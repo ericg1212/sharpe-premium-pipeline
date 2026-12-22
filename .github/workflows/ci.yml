@@ -58,6 +58,7 @@ jobs:
             --severity-level medium -q
 
       - name: Dependency vulnerability scan (pip-audit)
+        # pillow CVE-2026-137940 (12/2026): no fixed release yet; crash in ImageMath, which this code never calls. Remove once fixed.
         # GHSA-w7rc-q6cm-f5gm + GHSA-p3v3-229h-mc63: Airflow 3.x-only fixes, tolerable_risk
         # in single-user local dev — dismissed in Dependabot alerts #10 and #11
         # PYSEC-2026-113: pyarrow, no fix available; PYSEC-2025-183: pyjwt, no fix available
@@ -68,6 +69,7 @@ jobs:
         run: |
           pip-audit -r requirements.txt \
             --ignore-vuln GHSA-w7rc-q6cm-f5gm \
+            --ignore-vuln CVE-2026-137940 \
             --ignore-vuln GHSA-p3v3-229h-mc63 \
             --ignore-vuln CVE-2025-66236 \
             --ignore-vuln CVE-2026-25219 \
