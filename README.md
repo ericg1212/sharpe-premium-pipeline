@@ -13,7 +13,7 @@
 
 **By [Eric B. Grynspan](https://www.linkedin.com/in/ericgrynspan/)** &nbsp;·&nbsp; [ericg1212.github.io](https://ericg1212.github.io/)
 
-![Sharpe Premium results: companies that build their own AI averaged a 1.77 Sharpe ratio, 92% above those that rent it (0.92) and 6.5x legacy software (0.27); 184 automated tests](docs/sharpe_panel.png)
+![Sharpe Premium results: companies that build their own AI averaged a 1.77 Sharpe ratio, 92% above those that rent it (0.92) and 6.5x legacy software (0.27); Nvidia, which sells the chips to both, reached 2.91](docs/sharpe_panel.png)
 
 ## Architecture
 
