@@ -10,6 +10,7 @@ import pandas as pd  # noqa: E402
 import numpy as np  # noqa: E402
 from unittest.mock import patch, MagicMock  # noqa: E402
 
+from stock_pipeline import historical_backtest  # noqa: E402
 from stock_pipeline.historical_backtest import calculate_sharpe, get_dynamic_risk_free_rate  # noqa: E402
 from config import RISK_FREE_RATE  # noqa: E402
 
@@ -141,6 +142,16 @@ class TestCalculateSharpeExtended:
 
 class TestRunBacktest:
 
+    @pytest.fixture(autouse=True)
+    def exports_dir(self, tmp_path, monkeypatch):
+        """Send run_backtest's JSON files to tmp_path, never to the real data/exports."""
+        real_isdir = os.path.isdir
+        monkeypatch.setattr(historical_backtest, '__file__',
+                            str(tmp_path / 'stock_pipeline' / 'historical_backtest.py'))
+        monkeypatch.setattr(historical_backtest.os.path, 'isdir',
+                            lambda path: path != '/opt/airflow/data' and real_isdir(path))
+        return tmp_path / 'data' / 'exports'
+
     def _build_yfinance_df(self, n_months=36):
         """Build a yfinance-compatible monthly price DataFrame."""
         dates = pd.date_range(
@@ -158,7 +169,7 @@ class TestRunBacktest:
 
     @patch('stock_pipeline.historical_backtest._s3_client')
     @patch('stock_pipeline.historical_backtest.yf.Ticker')
-    def test_run_backtest_returns_dataframe(self, mock_ticker_class, mock_s3_client):
+    def test_run_backtest_returns_dataframe(self, mock_ticker_class, mock_s3_client, exports_dir):
         from stock_pipeline.historical_backtest import run_backtest
 
         mock_s3 = MagicMock()
@@ -181,6 +192,8 @@ class TestRunBacktest:
         required_cols = {'symbol', 'category', 'annualized_return', 'annualized_volatility',
                          'sharpe_ratio', 'max_drawdown', 'months_analyzed'}
         assert required_cols.issubset(set(df.columns))
+        assert (exports_dir / 'backtest_results.json').exists()
+        assert (exports_dir / 'category_results.json').exists()
 
     @patch('stock_pipeline.historical_backtest._s3_client')
     @patch('stock_pipeline.historical_backtest.yf.Ticker')
