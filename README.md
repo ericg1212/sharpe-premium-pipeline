@@ -1,13 +1,13 @@
 # Sharpe Premium: Own the Model, Own the Returns
 
-[![CI](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml) [![CodeQL](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml) ![Builder Premium](https://img.shields.io/badge/Builder%20Premium-%2B92%25-009E73?style=flat-square) ![Tests](https://img.shields.io/badge/Tests-184-0072B2?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.12-E69F00?style=flat-square&logo=python&logoColor=white) ![Airflow](https://img.shields.io/badge/Airflow-5%20DAGs-D55E00?style=flat-square&logo=apacheairflow&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-S3%20·%20Glue%20·%20Athena-56B4E9?style=flat-square) ![Terraform](https://img.shields.io/badge/Terraform-IaC-CC79A7?style=flat-square&logo=terraform&logoColor=white) ![License](https://img.shields.io/badge/License-MIT-000000?style=flat-square)
+[![CI](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml) [![CodeQL](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml) ![Tests](https://img.shields.io/badge/Tests-184-0072B2?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.12-E69F00?style=flat-square&logo=python&logoColor=white) ![Airflow](https://img.shields.io/badge/Airflow-5%20DAGs-D55E00?style=flat-square&logo=apacheairflow&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-S3%20·%20Glue%20·%20Athena-56B4E9?style=flat-square) ![Terraform](https://img.shields.io/badge/Terraform-IaC-CC79A7?style=flat-square&logo=terraform&logoColor=white) ![License](https://img.shields.io/badge/License-MIT-000000?style=flat-square)
 
 ### At a glance
 
 | | |
 |:--|:--|
 | **Problem** | Does building your own AI pay off in risk-adjusted returns versus buying it? |
-| **Result** | AI builders (META, GOOGL) averaged a 1.77 Sharpe ratio vs. 0.92 for integrators (MSFT, AMZN): +92% over three years of market data (two companies per group). |
+| **Result** | 184 automated tests across five Airflow pipelines covering stock prices, SEC filings and economic data. Directional finding: AI builders (META, GOOGL) averaged a 1.77 Sharpe ratio vs. 0.92 for integrators (MSFT, AMZN): +92% over three years of market data (two companies per group). |
 | **Stack** | Airflow (5 DAGs) · S3 · Glue · Athena · Power BI · Terraform |
 | **Verify** | 184 pytest tests (AWS mocked) · CI + CodeQL green · `pytest tests/` |
 
