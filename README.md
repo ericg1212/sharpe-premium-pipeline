@@ -217,7 +217,7 @@ sharpe-premium-pipeline/
 │   ├── finance_utils.py               # Pure finance functions: Sharpe, drawdown, beta
 │   └── macro_regime_analysis.py       # Regime classification + builder premium by macro regime
 ├── data/exports/                      # Generated analysis CSVs/JSON — Power BI sources
-├── docs/                              # dashboard.png, results_card.png
+├── docs/                              # dashboard.png, sharpe_panel.png
 ├── edgar_pipeline/                    # (ingest)
 │   └── edgar_pipeline.py             # Airflow DAG: SEC 10-K capex + revenue
 ├── fred_pipeline/                     # (ingest)
