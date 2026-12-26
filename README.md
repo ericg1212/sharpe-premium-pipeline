@@ -6,14 +6,14 @@
 
 | | |
 |:--|:--|
-| **Problem** | Does building your own AI pay off in risk-adjusted returns versus buying it? |
-| **Result** | 184 automated tests across five Airflow pipelines covering stock prices, SEC filings and economic data. Directional finding: AI builders (META, GOOGL) averaged a 1.77 Sharpe ratio vs. 0.92 for integrators (MSFT, AMZN): +92% over three years of market data (two companies per group). |
+| **Problem** | Does building your own AI pay off in risk-adjusted returns versus renting it from a partner? |
+| **Result** | 184 automated tests across five Airflow pipelines covering stock prices, SEC filings and economic data. Directional finding: AI builders (META, GOOGL) averaged a 1.77 Sharpe ratio vs. 0.92 for AI renters (MSFT, AMZN), which get it from partners: +92% over three years of market data (two companies per group). |
 | **Stack** | Airflow (5 DAGs) · S3 · Glue · Athena · Power BI · Terraform |
 | **Verify** | 184 pytest tests (AWS mocked) · CI + CodeQL green · `pytest tests/` |
 
 **By [Eric B. Grynspan](https://www.linkedin.com/in/ericgrynspan/)** &nbsp;·&nbsp; [ericg1212.github.io](https://ericg1212.github.io/)
 
-![Sharpe Premium results: companies that build their own AI averaged a 1.77 Sharpe ratio, 92% above those that rent it (0.92) and 6.5x legacy software (0.27); Nvidia, which sells the chips to both, reached 2.91](docs/sharpe_panel.png)
+![Sharpe Premium results: 184 automated tests; companies that build their own AI averaged a 1.77 Sharpe ratio, 92% above those that rent it (0.92) and 6.5x legacy software (0.27); Nvidia, which sells the chips to both, reached 2.91](docs/sharpe_panel.png)
 
 ## Architecture
 
@@ -37,10 +37,10 @@ flowchart LR
 
 ### How it works
 
-This pipeline measures risk-adjusted returns across a defined 10-stock AI value chain. The two proprietary-model builders (META, GOOGL) averaged a 1.77 Sharpe ratio against 0.92 for the two partnership-led integrators (MSFT, AMZN), a **92% higher average** over three years of market data, computed by five Airflow DAGs: three ingest market prices, SEC 10-K filings, and FRED macro indicators; one runs the analysis and one monitors the pipeline.
+This pipeline measures risk-adjusted returns across a defined 10-stock AI value chain. The two proprietary-model builders (META, GOOGL) averaged a 1.77 Sharpe ratio against 0.92 for the two AI renters, which rely on partners' models (MSFT, AMZN), a **92% higher average** over three years of market data, computed by five Airflow DAGs: three ingest market prices, SEC 10-K filings, and FRED macro indicators; one runs the analysis and one monitors the pipeline.
 
 
-## Builders Led Integrators in This Sample
+## Builders Led Renters in This Sample
 
 <details><summary>Power BI dashboard (full view)</summary>
 
@@ -54,7 +54,7 @@ Analysis of risk-adjusted returns (three years of market data) across 10 major t
 |------|-----------|-----------|-------------|
 | Infrastructure | NVDA | 2.910 | Sells the GPUs |
 | **AI Builders** | META, GOOGL | **1.772** | Proprietary AI (Llama, Gemini, custom chips) |
-| AI Integrators | MSFT, AMZN | 0.923 | Third-party partnerships (OpenAI, Anthropic) |
+| AI Renters (`AI Integrator` in the data) | MSFT, AMZN | 0.923 | Third-party partnerships (OpenAI, Anthropic) |
 | Control | AAPL, TSLA | 1.040 | Mixed AI exposure |
 | Legacy Tech | CRM, ORCL, ADBE | 0.273 | Traditional software |
 
