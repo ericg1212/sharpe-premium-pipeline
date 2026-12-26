@@ -46,6 +46,8 @@ This pipeline measures risk-adjusted returns across a defined 10-stock AI value 
 
 ![Sharpe premium dashboard](docs/dashboard.png)
 
+In this picture, AI Renters appear under their earlier label, AI Integrator.
+
 </details>
 
 Analysis of risk-adjusted returns (three years of market data) across 10 major tech stocks shows an **AI value chain hierarchy** in Sharpe ratios:
@@ -54,7 +56,7 @@ Analysis of risk-adjusted returns (three years of market data) across 10 major t
 |------|-----------|-----------|-------------|
 | Infrastructure | NVDA | 2.910 | Sells the GPUs |
 | **AI Builders** | META, GOOGL | **1.772** | Proprietary AI (Llama, Gemini, custom chips) |
-| AI Renters (`AI Integrator` in the data) | MSFT, AMZN | 0.923 | Third-party partnerships (OpenAI, Anthropic) |
+| AI Renters | MSFT, AMZN | 0.923 | Third-party partnerships (OpenAI, Anthropic) |
 | Control | AAPL, TSLA | 1.040 | Mixed AI exposure |
 | Legacy Tech | CRM, ORCL, ADBE | 0.273 | Traditional software |
 

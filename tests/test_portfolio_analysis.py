@@ -19,17 +19,17 @@ class TestBuildVsRentAnalysis:
     """Tests for build_vs_rent_analysis()."""
 
     def test_returns_correct_premium(self, sample_backtest_results):
-        """Premium should be (builder_sharpe - integrator_sharpe) / |integrator_sharpe| * 100."""
+        """Premium should be (builder_sharpe - renter_sharpe) / |renter_sharpe| * 100."""
         result = build_vs_rent_analysis(sample_backtest_results)
 
         # Builders: META=2.369, GOOGL=1.979 -> avg=2.174
-        # Integrators: MSFT=1.512, AMZN=1.232 -> avg=1.372
+        # Renters: MSFT=1.512, AMZN=1.232 -> avg=1.372
         expected_b = (2.369 + 1.979) / 2
         expected_i = (1.512 + 1.232) / 2
         expected_premium = (expected_b - expected_i) / abs(expected_i) * 100
 
         assert abs(result['builder_sharpe'] - expected_b) < 0.001
-        assert abs(result['integrator_sharpe'] - expected_i) < 0.001
+        assert abs(result['renter_sharpe'] - expected_i) < 0.001
         assert abs(result['premium_pct'] - round(expected_premium, 1)) < 0.1
 
     def test_returns_return_and_vol_metrics(self, sample_backtest_results):
@@ -37,9 +37,9 @@ class TestBuildVsRentAnalysis:
         result = build_vs_rent_analysis(sample_backtest_results)
 
         assert 'builder_return' in result
-        assert 'integrator_return' in result
+        assert 'renter_return' in result
         assert 'builder_vol' in result
-        assert 'integrator_vol' in result
+        assert 'renter_vol' in result
 
     def test_returns_none_without_builders(self, sample_backtest_results):
         """Missing AI Builder category should return None."""
@@ -47,9 +47,9 @@ class TestBuildVsRentAnalysis:
         result = build_vs_rent_analysis(filtered)
         assert result is None
 
-    def test_returns_none_without_integrators(self, sample_backtest_results):
-        """Missing AI Integrator category should return None."""
-        filtered = [r for r in sample_backtest_results if r['category'] != 'AI Integrator']
+    def test_returns_none_without_renters(self, sample_backtest_results):
+        """Missing AI Renter category should return None."""
+        filtered = [r for r in sample_backtest_results if r['category'] != 'AI Renter']
         result = build_vs_rent_analysis(filtered)
         assert result is None
 
@@ -100,7 +100,7 @@ class TestValueChainSummary:
         rows = value_chain_summary(sample_backtest_results)
         categories = {r['category'] for r in rows}
         assert 'AI Builder' in categories
-        assert 'AI Integrator' in categories
+        assert 'AI Renter' in categories
         assert 'Infrastructure' in categories
 
     def test_averages_are_correct(self, sample_backtest_results):
@@ -126,7 +126,7 @@ class TestRollingSharpeCsv:
                 ],
             },
             {
-                'symbol': 'MSFT', 'category': 'AI Integrator',
+                'symbol': 'MSFT', 'category': 'AI Renter',
                 'rolling_sharpe': [
                     {'date': '2024-01-31', 'rolling_sharpe_12m': 1.5},
                 ],
@@ -172,7 +172,7 @@ class TestSaveAnalysis:
                 'rolling_sharpe': [{'date': '2024-01-31', 'rolling_sharpe_12m': 2.1}],
             },
             {
-                'symbol': 'MSFT', 'category': 'AI Integrator',
+                'symbol': 'MSFT', 'category': 'AI Renter',
                 'ai_strategy': 'Partnership (OpenAI)',
                 'annualized_return': 28.1, 'annualized_volatility': 22.5,
                 'sharpe_ratio': 1.512, 'max_drawdown': -12.3,
@@ -252,7 +252,7 @@ class TestSaveAnalysis:
                 'rolling_sharpe': [],
             },
             {
-                'symbol': 'MSFT', 'category': 'AI Integrator',
+                'symbol': 'MSFT', 'category': 'AI Renter',
                 'ai_strategy': 'Y',
                 'annualized_return': 28.1, 'annualized_volatility': 22.5,
                 'sharpe_ratio': 1.512, 'max_drawdown': -12.3,

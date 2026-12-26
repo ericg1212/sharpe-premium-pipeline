@@ -82,7 +82,7 @@ SELECT
     CASE
         WHEN symbol = 'NVDA' THEN 'Infrastructure'
         WHEN symbol IN ('META', 'GOOGL') THEN 'AI Builder'
-        WHEN symbol IN ('MSFT', 'AMZN') THEN 'AI Integrator'
+        WHEN symbol IN ('MSFT', 'AMZN') THEN 'AI Renter'
         WHEN symbol IN ('CRM', 'ORCL', 'ADBE') THEN 'Legacy Tech'
         ELSE 'Control'
     END AS category,
@@ -98,7 +98,7 @@ WHERE rn = 1
 GROUP BY CASE
     WHEN symbol = 'NVDA' THEN 'Infrastructure'
     WHEN symbol IN ('META', 'GOOGL') THEN 'AI Builder'
-    WHEN symbol IN ('MSFT', 'AMZN') THEN 'AI Integrator'
+    WHEN symbol IN ('MSFT', 'AMZN') THEN 'AI Renter'
     WHEN symbol IN ('CRM', 'ORCL', 'ADBE') THEN 'Legacy Tech'
     ELSE 'Control'
 END

@@ -118,15 +118,15 @@ class TestAggregateByRegime:
         regimes = ['rising_high_elevated', 'falling_normal_normal', 'rising_high_elevated',
                    'falling_normal_normal', 'rising_normal_normal']
         builder_sharpes = [2.0, 1.0, 2.5, 0.8, 1.8]
-        integrator_sharpes = [1.0, 0.5, 1.5, 0.4, 0.9]
+        renter_sharpes = [1.0, 0.5, 1.5, 0.4, 0.9]
 
         dates = pd.date_range('2023-01-31', periods=5, freq='ME')
         df = pd.DataFrame({
             'month': dates,
             'combined_regime': regimes,
             'avg_builder_sharpe': builder_sharpes,
-            'avg_integrator_sharpe': integrator_sharpes,
-            'builder_premium': [b - i for b, i in zip(builder_sharpes, integrator_sharpes)],
+            'avg_renter_sharpe': renter_sharpes,
+            'builder_premium': [b - i for b, i in zip(builder_sharpes, renter_sharpes)],
         })
         return df
 
@@ -140,7 +140,7 @@ class TestAggregateByRegime:
         df = self._build_monthly_df()
         # Inject NaN rows
         df.loc[0, 'avg_builder_sharpe'] = float('nan')
-        df.loc[1, 'avg_integrator_sharpe'] = float('nan')
+        df.loc[1, 'avg_renter_sharpe'] = float('nan')
         result = aggregate_by_regime(df)
         # NaN rows dropped — only non-NaN rows aggregated
         total_months = result['n_months'].sum()

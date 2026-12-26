@@ -11,7 +11,7 @@ by 92%+ on risk-adjusted returns despite spending less on capex.
 Stock Categories:
   Infrastructure: NVDA (sells the GPUs)
   AI Builders:    META, GOOGL (proprietary AI platforms)
-  AI Integrators: MSFT, AMZN (third-party AI partnerships)
+  AI Renters: MSFT, AMZN (third-party AI partnerships)
   Legacy Tech:    CRM, ORCL, ADBE
   Control:        AAPL, TSLA
 """
@@ -172,7 +172,7 @@ def run_backtest():
     logger.info("CATEGORY ANALYSIS (AI Value Chain)")
     logger.info("=" * 70)
 
-    category_order = ['Infrastructure', 'AI Builder', 'AI Integrator', 'Legacy Tech', 'Control']
+    category_order = ['Infrastructure', 'AI Builder', 'AI Renter', 'Legacy Tech', 'Control']
     category_stats = df.groupby('category').agg(
         avg_return=('annualized_return', 'mean'),
         avg_volatility=('annualized_volatility', 'mean'),
@@ -192,19 +192,19 @@ def run_backtest():
 
     # === BUILD vs RENT ANALYSIS ===
     builders = df[df['category'] == 'AI Builder']
-    integrators = df[df['category'] == 'AI Integrator']
+    renters = df[df['category'] == 'AI Renter']
 
-    if not builders.empty and not integrators.empty:
+    if not builders.empty and not renters.empty:
         builder_sharpe = builders['sharpe_ratio'].mean()
-        integrator_sharpe = integrators['sharpe_ratio'].mean()
-        build_rent_premium = ((builder_sharpe - integrator_sharpe) / abs(integrator_sharpe) * 100) \
-            if integrator_sharpe != 0 else 0
+        renter_sharpe = renters['sharpe_ratio'].mean()
+        build_rent_premium = ((builder_sharpe - renter_sharpe) / abs(renter_sharpe) * 100) \
+            if renter_sharpe != 0 else 0
 
         logger.info("\n" + "=" * 70)
         logger.info("BUILD vs RENT: Proprietary AI vs Partnership AI")
         logger.info("=" * 70)
         logger.info(f"  AI Builders avg Sharpe (META, GOOGL):     {builder_sharpe:.3f}")
-        logger.info(f"  AI Integrators avg Sharpe (MSFT, AMZN):   {integrator_sharpe:.3f}")
+        logger.info(f"  AI Renters avg Sharpe (MSFT, AMZN):   {renter_sharpe:.3f}")
         logger.info(f"  BUILDER PREMIUM:                          {build_rent_premium:+.1f}%")
 
     # === CAPEX EFFICIENCY ANALYSIS ===
@@ -304,10 +304,10 @@ def run_local():
         )
 
     builders = [r for r in results if r['category'] == 'AI Builder']
-    integrators = [r for r in results if r['category'] == 'AI Integrator']
-    if builders and integrators:
+    renters = [r for r in results if r['category'] == 'AI Renter']
+    if builders and renters:
         b_sharpe = sum(float(r['sharpe_ratio']) for r in builders) / len(builders)
-        i_sharpe = sum(float(r['sharpe_ratio']) for r in integrators) / len(integrators)
+        i_sharpe = sum(float(r['sharpe_ratio']) for r in renters) / len(renters)
         premium = (b_sharpe - i_sharpe) / abs(i_sharpe) * 100 if i_sharpe != 0 else 0
         print(f"\n  Builder premium: {premium:+.1f}% on risk-adjusted returns")
     print("=" * 70)

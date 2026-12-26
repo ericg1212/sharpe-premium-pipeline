@@ -36,12 +36,12 @@ def load_results():
 
 
 def build_vs_rent_analysis(results):
-    """Compare AI Builders vs AI Integrators across multiple dimensions."""
+    """Compare AI Builders vs AI Renters across multiple dimensions."""
     builders = [r for r in results if r['category'] == 'AI Builder']
-    integrators = [r for r in results if r['category'] == 'AI Integrator']
+    renters = [r for r in results if r['category'] == 'AI Renter']
 
-    if not builders or not integrators:
-        logger.error("Missing builder or integrator data")
+    if not builders or not renters:
+        logger.error("Missing builder or renter data")
         return
 
     logger.info("=" * 70)
@@ -50,30 +50,30 @@ def build_vs_rent_analysis(results):
 
     # Sharpe comparison
     b_sharpe = sum(r['sharpe_ratio'] for r in builders) / len(builders)
-    i_sharpe = sum(r['sharpe_ratio'] for r in integrators) / len(integrators)
+    i_sharpe = sum(r['sharpe_ratio'] for r in renters) / len(renters)
     premium = (b_sharpe - i_sharpe) / abs(i_sharpe) * 100
 
     logger.info("\n  RISK-ADJUSTED RETURNS (Sharpe Ratio)")
     logger.info(f"  Builders (META, GOOGL):     {b_sharpe:.3f}")
-    logger.info(f"  Integrators (MSFT, AMZN):   {i_sharpe:.3f}")
+    logger.info(f"  Renters (MSFT, AMZN):   {i_sharpe:.3f}")
     logger.info(f"  Builder premium:            {premium:+.1f}%")
 
     # Return comparison
     b_return = sum(r['annualized_return'] for r in builders) / len(builders)
-    i_return = sum(r['annualized_return'] for r in integrators) / len(integrators)
+    i_return = sum(r['annualized_return'] for r in renters) / len(renters)
 
     logger.info("\n  ABSOLUTE RETURNS")
     logger.info(f"  Builders:     {b_return:.1f}%")
-    logger.info(f"  Integrators:  {i_return:.1f}%")
+    logger.info(f"  Renters:  {i_return:.1f}%")
     logger.info(f"  Gap:          {b_return - i_return:+.1f} percentage points")
 
     # Volatility comparison
     b_vol = sum(r['annualized_volatility'] for r in builders) / len(builders)
-    i_vol = sum(r['annualized_volatility'] for r in integrators) / len(integrators)
+    i_vol = sum(r['annualized_volatility'] for r in renters) / len(renters)
 
     logger.info("\n  RISK (Volatility)")
     logger.info(f"  Builders:     {b_vol:.1f}%")
-    logger.info(f"  Integrators:  {i_vol:.1f}%")
+    logger.info(f"  Renters:  {i_vol:.1f}%")
     logger.info(
         f"  Builders carry {b_vol - i_vol:+.1f}pp more volatility"
         f" but compensate with {b_return - i_return:+.1f}pp more return"
@@ -81,12 +81,12 @@ def build_vs_rent_analysis(results):
 
     return {
         'builder_sharpe': b_sharpe,
-        'integrator_sharpe': i_sharpe,
+        'renter_sharpe': i_sharpe,
         'premium_pct': round(premium, 1),
         'builder_return': b_return,
-        'integrator_return': i_return,
+        'renter_return': i_return,
         'builder_vol': b_vol,
-        'integrator_vol': i_vol,
+        'renter_vol': i_vol,
     }
 
 
@@ -181,7 +181,7 @@ def value_chain_summary(results):
             categories[cat] = []
         categories[cat].append(r)
 
-    order = ['Infrastructure', 'AI Builder', 'AI Integrator', 'Control', 'Legacy Tech']
+    order = ['Infrastructure', 'AI Builder', 'AI Renter', 'Control', 'Legacy Tech']
     summary_rows = []
 
     for cat in order:
@@ -218,8 +218,8 @@ def save_analysis(build_rent, capex_rows, chain_summary, results, rolling_rows,
     if output_dir is None:
         output_dir = default_exports_dir()
 
-    rank_map = {'Infrastructure': 1, 'AI Builder': 2, 'AI Integrator': 3, 'Control': 4, 'Legacy Tech': 5}
-    bor_map = {'AI Builder': 'Build', 'AI Integrator': 'Rent'}
+    rank_map = {'Infrastructure': 1, 'AI Builder': 2, 'AI Renter': 3, 'Control': 4, 'Legacy Tech': 5}
+    bor_map = {'AI Builder': 'Build', 'AI Renter': 'Rent'}
 
     # backtest_results.csv — stock-level detail
     br_path = os.path.join(output_dir, 'backtest_results.csv')
@@ -266,15 +266,15 @@ def save_analysis(build_rent, capex_rows, chain_summary, results, rolling_rows,
     bvr_path = os.path.join(output_dir, 'build_vs_rent.csv')
     with open(bvr_path, 'w', newline='') as f:
         writer = csv.writer(f)
-        writer.writerow(['metric', 'AI Builders', 'AI Integrators', 'premium'])
+        writer.writerow(['metric', 'AI Builders', 'AI Renters', 'premium'])
         writer.writerow([
             'Sharpe Ratio',
             build_rent['builder_sharpe'],
-            build_rent['integrator_sharpe'],
+            build_rent['renter_sharpe'],
             f"+{build_rent['premium_pct']}%",
         ])
-        writer.writerow(['Annualized Return %', build_rent['builder_return'], build_rent['integrator_return'], ''])
-        writer.writerow(['Volatility %', build_rent['builder_vol'], build_rent['integrator_vol'], ''])
+        writer.writerow(['Annualized Return %', build_rent['builder_return'], build_rent['renter_return'], ''])
+        writer.writerow(['Volatility %', build_rent['builder_vol'], build_rent['renter_vol'], ''])
     logger.info(f"\nSaved: {bvr_path}")
 
     # Capex efficiency

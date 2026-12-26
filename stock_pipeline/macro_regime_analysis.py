@@ -2,7 +2,7 @@
 Macro Regime Analysis: Does the AI Sharpe premium hold across different macro regimes?
 
 Loads FRED macro indicators (GS10, CPIAUCSL, UNRATE, FEDFUNDS) from S3 and
-monthly stock prices for AI Builders (META, GOOGL) and AI Integrators (MSFT, AMZN).
+monthly stock prices for AI Builders (META, GOOGL) and AI Renters (MSFT, AMZN).
 Classifies each month into a macro regime and computes the trailing 12-month Sharpe
 for each stock, then aggregates the builder premium by regime.
 
@@ -38,8 +38,8 @@ logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
 BUILDER_STOCKS = ['META', 'GOOGL']
-INTEGRATOR_STOCKS = ['MSFT', 'AMZN']
-ALL_SYMBOLS = BUILDER_STOCKS + INTEGRATOR_STOCKS
+RENTER_STOCKS = ['MSFT', 'AMZN']
+ALL_SYMBOLS = BUILDER_STOCKS + RENTER_STOCKS
 
 ANALYSIS_START = '2020-01-01'
 
@@ -276,13 +276,13 @@ def build_monthly_sharpe(prices, regime_df):
 
     monthly_df = pd.DataFrame(rows)
 
-    # Builder and integrator averages
+    # Builder and renter averages
     builder_cols = [f'{s}_sharpe' for s in BUILDER_STOCKS if f'{s}_sharpe' in monthly_df.columns]
-    integrator_cols = [f'{s}_sharpe' for s in INTEGRATOR_STOCKS if f'{s}_sharpe' in monthly_df.columns]
+    renter_cols = [f'{s}_sharpe' for s in RENTER_STOCKS if f'{s}_sharpe' in monthly_df.columns]
 
     monthly_df['avg_builder_sharpe'] = monthly_df[builder_cols].mean(axis=1)
-    monthly_df['avg_integrator_sharpe'] = monthly_df[integrator_cols].mean(axis=1)
-    monthly_df['builder_premium'] = monthly_df['avg_builder_sharpe'] - monthly_df['avg_integrator_sharpe']
+    monthly_df['avg_renter_sharpe'] = monthly_df[renter_cols].mean(axis=1)
+    monthly_df['builder_premium'] = monthly_df['avg_builder_sharpe'] - monthly_df['avg_renter_sharpe']
 
     return monthly_df
 
@@ -290,11 +290,11 @@ def build_monthly_sharpe(prices, regime_df):
 def aggregate_by_regime(monthly_df):
     agg = (
         monthly_df
-        .dropna(subset=['avg_builder_sharpe', 'avg_integrator_sharpe'])
+        .dropna(subset=['avg_builder_sharpe', 'avg_renter_sharpe'])
         .groupby('combined_regime')
         .agg(
             avg_builder_sharpe=('avg_builder_sharpe', 'mean'),
-            avg_integrator_sharpe=('avg_integrator_sharpe', 'mean'),
+            avg_renter_sharpe=('avg_renter_sharpe', 'mean'),
             builder_premium=('builder_premium', 'mean'),
             n_months=('month', 'count'),
         )
@@ -312,13 +312,13 @@ def print_summary(regime_summary, monthly_df):
     logger.info(f"  Months analyzed: {len(monthly_df)}")
     logger.info(f"  Regime combinations observed: {len(regime_summary)}")
     logger.info("")
-    logger.info(f"  {'Regime':<35} {'Builder':>8} {'Integrator':>10} {'Premium':>8} {'Months':>7}")
+    logger.info(f"  {'Regime':<35} {'Builder':>8} {'Renter':>10} {'Premium':>8} {'Months':>7}")
     logger.info("  " + "-" * 68)
     for _, row in regime_summary.iterrows():
         logger.info(
             f"  {row['combined_regime']:<35} "
             f"{row['avg_builder_sharpe']:>8.3f} "
-            f"{row['avg_integrator_sharpe']:>10.3f} "
+            f"{row['avg_renter_sharpe']:>10.3f} "
             f"{row['builder_premium']:>+8.3f} "
             f"{int(row['n_months']):>7}"
         )
