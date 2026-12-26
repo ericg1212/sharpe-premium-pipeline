@@ -133,7 +133,7 @@ class TestCalculateSharpeExtended:
 
     def test_category_field_correct(self, sample_monthly_prices):
         result = calculate_sharpe(sample_monthly_prices, 'MSFT')
-        assert result['category'] == 'AI Integrator'
+        assert result['category'] == 'AI Renter'
 
 
 # ---------------------------------------------------------------------------
@@ -240,7 +240,7 @@ class TestRunBacktest:
     @patch('stock_pipeline.historical_backtest._s3_client')
     @patch('stock_pipeline.historical_backtest.yf.Ticker')
     def test_run_backtest_builder_premium_logged(self, mock_ticker_class, mock_s3_client):
-        """run_backtest should complete without error when builders and integrators both present."""
+        """run_backtest should complete without error when builders and renters both present."""
         from stock_pipeline.historical_backtest import run_backtest
 
         mock_s3 = MagicMock()
@@ -261,6 +261,6 @@ class TestRunBacktest:
         df = run_backtest()
 
         builders = df[df['category'] == 'AI Builder']
-        integrators = df[df['category'] == 'AI Integrator']
+        renters = df[df['category'] == 'AI Renter']
         assert len(builders) == 2
-        assert len(integrators) == 2
+        assert len(renters) == 2

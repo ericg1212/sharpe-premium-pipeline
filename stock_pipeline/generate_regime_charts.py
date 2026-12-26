@@ -9,7 +9,7 @@ Outputs (stock_pipeline/regime_charts/):
     heatmap.png         — rate regime × inflation regime grid, cell = avg Sharpe premium
     bar_chart.png       — one bar per regime combo, sorted by premium, month count labeled
     time_series.png     — rolling Sharpe premium over time, background shaded by regime
-    decision_matrix.png — table: if X regime → lean Builders vs Integrators
+    decision_matrix.png — table: if X regime → lean Builders vs Renters
 
 Usage:
     make regime_charts          # requires regime_analysis.csv + regime_summary.csv
@@ -195,7 +195,7 @@ def generate_decision_matrix(summary: pd.DataFrame):
         elif premium > -10:
             return 'Neutral'
         else:
-            return 'Lean Integrators'
+            return 'Lean Renters'
 
     df['stance'] = df['avg_builder_premium'].apply(stance)
     df['premium_fmt'] = df['avg_builder_premium'].apply(lambda x: f"{x:+.1f}%")
@@ -213,7 +213,7 @@ def generate_decision_matrix(summary: pd.DataFrame):
         ])
 
     colors_map = {'Strong Builders': '#27ae60', 'Lean Builders': '#82e0aa',
-                  'Neutral': '#f0f0f0', 'Lean Integrators': '#e74c3c'}
+                  'Neutral': '#f0f0f0', 'Lean Renters': '#e74c3c'}
     row_colors = [['#2c3e50', '#2c3e50', '#2c3e50', '#2c3e50']]
     for _, row in df.iterrows():
         c = colors_map.get(row['stance'], '#f0f0f0')
@@ -232,7 +232,7 @@ def generate_decision_matrix(summary: pd.DataFrame):
             stance_val = table_data[i][3]
             cell.set_facecolor(colors_map.get(stance_val, '#f0f0f0'))
 
-    ax.set_title('Macro Regime Decision Matrix\n(Builder vs Integrator Stance by Regime)',
+    ax.set_title('Macro Regime Decision Matrix\n(Builder vs Renter Stance by Regime)',
                  fontsize=11, pad=20)
 
     plt.tight_layout()

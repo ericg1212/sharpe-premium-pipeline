@@ -387,7 +387,7 @@
   },
   {
     "symbol": "MSFT",
-    "category": "AI Integrator",
+    "category": "AI Renter",
     "ai_strategy": "Partnership (OpenAI)",
     "annualized_return": 17.94,
     "annualized_volatility": 22.34,
@@ -517,7 +517,7 @@
   },
   {
     "symbol": "AMZN",
-    "category": "AI Integrator",
+    "category": "AI Renter",
     "ai_strategy": "Partnership (Anthropic)",
     "annualized_return": 36.7,
     "annualized_volatility": 26.78,
