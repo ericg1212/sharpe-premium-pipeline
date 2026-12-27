@@ -32,7 +32,7 @@ flowchart TB
     F -.-> T["SEC EDGAR<br/>10-K filings"]
     P & M & T --> Q{{"Quality checks"}} --> C[("S3 data lake<br/>partitioned Parquet")]
     C --> E["Glue + Athena<br/>serverless SQL"]
-    C --->|Fed funds rate| H["<b>Sharpe backtest</b><br/>risk-adjusted returns"]
+    C --->|"Fed funds rate<br/>(risk-free return)"| H["<b>Sharpe backtest</b><br/>risk-adjusted returns"]
     Y["Yahoo Finance<br/>monthly prices"] --> H
     E ~~~ H
     H --> X["Build vs. rent<br/>+ capex efficiency"] --> V["Power BI<br/>dashboard"]
