@@ -7,7 +7,7 @@
 | | |
 |:--|:--|
 | **Problem** | Does building your own AI pay off in risk-adjusted returns versus renting it from a partner? |
-| **Result** | 184 automated tests across five Airflow pipelines covering stock prices, SEC filings and economic data. Directional finding: AI builders (META, GOOGL) averaged a 1.77 Sharpe ratio vs. 0.92 for AI renters (MSFT, AMZN), which get it from partners: +92% over three years of market data (two companies per group). |
+| **Result** | 184 automated tests across five Airflow pipelines covering stock prices, SEC filings and economic data. Directional finding: AI builders (META, GOOGL) averaged a 1.77 Sharpe ratio vs. 0.92 for AI renters (MSFT, AMZN), which get it mainly from partners: +92% over 39 months, December 2022 to March 2026 (two companies per group). |
 | **Stack** | Airflow (5 DAGs) · S3 · Glue · Athena · Power BI · Terraform |
 | **Verify** | 184 pytest tests (AWS mocked) · CI + CodeQL green · `pytest tests/` |
 
@@ -45,7 +45,7 @@ flowchart TB
 
 ### How it works
 
-This pipeline measures risk-adjusted returns across a defined 10-stock AI value chain. The two proprietary-model builders (META, GOOGL) averaged a 1.77 Sharpe ratio against 0.92 for the two AI renters, which rely on partners' models (MSFT, AMZN), a **92% higher average** over three years of market data, computed by five Airflow DAGs: three ingest market prices, SEC 10-K filings, and FRED macro indicators; one runs the analysis and one monitors the pipeline.
+This pipeline measures risk-adjusted returns across a defined 10-stock AI value chain. The two proprietary-model builders (META, GOOGL) averaged a 1.77 Sharpe ratio against 0.92 for the two AI renters, which lean mainly on partners' models (MSFT, AMZN), a **92% higher average** over 39 months of market data. Five Airflow DAGs run it: three ingest market prices, SEC 10-K filings, and FRED macro indicators; one runs the analysis and one monitors the pipeline.
 
 
 ## Builders Led Renters in This Sample
@@ -58,7 +58,7 @@ In this picture, AI Renters appear under their earlier label, AI Integrator.
 
 </details>
 
-Analysis of risk-adjusted returns (three years of market data) across 10 major tech stocks shows an **AI value chain hierarchy** in Sharpe ratios:
+Risk-adjusted returns for 10 major tech stocks, December 2022 to March 2026 (39 months), grouped by AI strategy:
 
 | Tier | Companies | Avg Sharpe | AI Strategy |
 |------|-----------|-----------|-------------|
@@ -68,15 +68,15 @@ Analysis of risk-adjusted returns (three years of market data) across 10 major t
 | Control | AAPL, TSLA | 1.040 | Mixed AI exposure |
 | Legacy Tech | CRM, ORCL, ADBE | 0.273 | Traditional software |
 
-**Builder Premium: +92.0%** — In this sample, companies building proprietary AI show a 92% higher average Sharpe ratio than those renting it through partnerships. In the most recent quarter the premium narrowed from its peak during a software sector correction, but the direction held.
+**Builder Premium: +92.0%** — In this sample, companies building proprietary AI show a 92% higher average Sharpe ratio than those renting it through partnerships.
 
-With only two to three stocks per tier, treat the premium as a directional signal, not a statistically conclusive result.
+**Limits:** one to three stocks per tier, so this is a directional signal, not a statistical result, and it does not show that building AI caused the returns. The window starts in December 2022, close to META's 2022 low, which favors the builders. The groups are a judgment call: Microsoft and Amazon also build some models of their own.
 
-Analysis frozen at the latest full quarter — confirmed through a software sector correction and elevated macro volatility. `data/exports/` holds that frozen run; re-running the backtest pulls newer months and changes the figures.
+`data/exports/` holds the frozen run behind these figures; re-running the backtest pulls newer months and changes the figures.
 
 ### Does the Premium Hold Through Rate Cycles?
 
-Each month classified by FRED regime (GS10 vs. rolling mean, CPI YoY vs. 4%, UNRATE vs. 5.5%). Premium is positive in 36 of 62 months — strongest when monetary conditions normalize.
+Each month classified by FRED regime (GS10 vs. rolling mean, CPI YoY vs. 4%, UNRATE vs. 5.5%). This is a separate, longer analysis using trailing 12-month Sharpe ratios. The premium is positive in 36 of 62 months and negative in 26.
 
 | Regime | Avg Builder Premium | Months |
 |--------|-------------------|--------|
@@ -86,7 +86,7 @@ Each month classified by FRED regime (GS10 vs. rolling mean, CPI YoY vs. 4%, UNR
 | Rising rates, normal inflation, elevated unemployment | -0.370 | 3 |
 | Rising rates, high inflation | -0.481 | 23 |
 
-The negative regimes (23 months) reflect the 2022–2023 Fed tightening cycle — broad growth multiple compression, not an AI-specific signal. The **+92.0% is a through-the-cycle figure** across both compression and recovery.
+The premium did not hold when rates and inflation were both high (23 months). Two of the regimes have only 3 months each.
 
 ## Pipelines
 
@@ -113,15 +113,15 @@ Macro regime classification — rates, inflation, and unemployment from the St. 
 - **S3 path:** `macro_indicators/series={series_id}/year={year}/data.parquet`
 
 ### Analysis Pipeline (`analysis_pipeline/analysis_pipeline.py`)
-Closes the loop — recomputes the builder premium automatically after each market close so the finding stays current without manual runs.
+Recomputes the builder premium after each market close. The figures above are the frozen run, not a live feed.
 - **Schedule:** 5:30 PM Mon-Fri (30 min after stock pipeline)
 
 ### Monitor (`monitoring/pipeline_monitor.py`)
-Schedule-aware health checks across all pipelines — staleness thresholds vary by source cadence (daily/monthly/quarterly), with succeeded/failed symbol lists for targeted backfill.
+Schedule-aware health checks across all pipelines — staleness thresholds vary by source cadence (daily/monthly/quarterly), with succeeded/failed symbol lists for targeted backfill. A failed quality check stops the stock load; for FRED and SEC data it is logged and the load continues.
 
 ## Historical Backtest (`stock_pipeline/historical_backtest.py`)
 
-Pulls 3 years of monthly adjusted close prices and calculates:
+Pulls about 3 years of monthly adjusted close prices and calculates:
 - Annualized return, volatility, and Sharpe ratio per stock
 - Category-level averages across the AI value chain
 - Build vs. Rent premium (proprietary AI vs. partnership AI)
@@ -134,15 +134,15 @@ Pulls 3 years of monthly adjusted close prices and calculates:
 | **Parquet + Snappy on S3** | Columnar format for Athena pushdown; Snappy balances compression ratio and query speed for time-series financial data |
 | **Hive-style S3 partitions** | `symbol/date/series` partitioning lets Athena prune entire partitions — avoids full-bucket scans on daily queries |
 | **SEC EDGAR over earnings calls** | 10-K capex figures are audited and filed with regulators — not what companies told analysts. Authoritative source for historical capex; filings report no AI share, so AI% is a hand-set estimate in `config.py` |
-| **moto for AWS mocks** | Mocks at the HTTP layer, not the SDK layer — tests exercise the same code path that runs in production; no real AWS calls in CI |
-| **CeleryExecutor** | Parallel DAG execution across the 4 pipelines; LocalExecutor would serialize them on the same worker |
+| **moto for AWS mocks** | Mocks at the HTTP layer, not the SDK layer — tests exercise the real boto3 calls with no AWS account; no real AWS calls in CI |
+| **CeleryExecutor** | Runs tasks on a separate worker that can scale out; LocalExecutor would also run tasks in parallel, but only on the scheduler's machine |
 | **Airflow 2.x pinned** | 3.x is a breaking provider-line rewrite, not a version bump. Advisories with 3.x-only fixes are triaged individually in CI (pip-audit ignore list, each documented) — the right call for a single-user local deployment; revisit at the next major platform change |
 
 ## Stack
 
 | Layer | Technology | Role |
 |---|---|---|
-| Orchestration | Apache Airflow 2.10.4 (CeleryExecutor) | Parallel DAG execution across the 4 pipelines |
+| Orchestration | Apache Airflow 2.10.4 (CeleryExecutor) | Runs the 5 DAGs |
 | Infrastructure | Docker Compose (6 containers, PostgreSQL 16) | One-command local Airflow deployment |
 | Storage | AWS S3 (Parquet/Snappy, Hive-style partitions) | Columnar lake — Athena prunes partitions instead of scanning the bucket |
 | Query Engine | AWS Athena (Presto SQL) | Serverless SQL directly over S3 |
@@ -151,15 +151,15 @@ Pulls 3 years of monthly adjusted close prices and calculates:
 | CI/CD | GitHub Actions (lint, bandit, pip-audit, pytest, checkov) | Quality + security gates on every push |
 | Language | Python 3.12 | All pipeline and analysis code |
 | Key Libraries | boto3, pandas, numpy, pyarrow, requests | AWS SDK, transforms, Parquet I/O, API clients |
-| Testing | pytest + moto (184 tests, AWS mocked at HTTP layer) | CI exercises the production code path with zero AWS calls |
+| Testing | pytest + moto (184 tests, AWS mocked at HTTP layer) | CI exercises the real boto3 calls with zero AWS traffic |
 
 ## Data Sources
 
 | Source | API | Data | Rate Limit |
 |--------|-----|------|-----------|
 | [Alpha Vantage](https://www.alphavantage.co/) | Stock quotes + monthly history | Daily prices | 25 calls/day (free) |
-| [SEC EDGAR](https://www.sec.gov/developer) | Company Facts API | Annual 10-K filings | No limit (free) |
-| [FRED](https://fred.stlouisfed.org/docs/api/fred/) | Observations API | Macro indicators | No limit (free, key required) |
+| [SEC EDGAR](https://www.sec.gov/developer) | Company Facts API | Annual 10-K filings | 10 requests/sec (free) |
+| [FRED](https://fred.stlouisfed.org/docs/api/fred/) | Observations API | Macro indicators | Free, key required |
 
 ---
 
