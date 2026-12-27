@@ -34,10 +34,11 @@ def _alpha_vantage_response(symbol):
 def _fred_api_response(series_id):
     mock = MagicMock()
     mock.raise_for_status = MagicMock()
+    first, second = ('309.7', '311.1') if series_id == 'CPIAUCSL' else ('4.25', '4.30')  # CPI is an index, not a rate
     mock.json.return_value = {
         'observations': [
-            {'date': '2024-01-01', 'value': '4.25'},
-            {'date': '2024-02-01', 'value': '4.30'},
+            {'date': '2024-01-01', 'value': first},
+            {'date': '2024-02-01', 'value': second},
         ]
     }
     return mock

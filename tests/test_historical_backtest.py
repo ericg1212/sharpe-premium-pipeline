@@ -169,7 +169,7 @@ class TestRunBacktest:
 
     @patch('stock_pipeline.historical_backtest._s3_client')
     @patch('stock_pipeline.historical_backtest.yf.Ticker')
-    def test_run_backtest_returns_dataframe(self, mock_ticker_class, mock_s3_client, exports_dir):
+    def test_run_backtest_returns_dataframe(self, mock_ticker_class, mock_s3_client, exports_dir, monkeypatch):
         from stock_pipeline.historical_backtest import run_backtest
 
         mock_s3 = MagicMock()
@@ -195,9 +195,15 @@ class TestRunBacktest:
         assert (exports_dir / 'backtest_results.json').exists()
         assert (exports_dir / 'category_results.json').exists()
 
+        # A fixed end date gives the same window however late the run happens
+        monkeypatch.setattr('stock_pipeline.historical_backtest.BACKTEST_END', '2025-01-01')
+        frozen = run_backtest()
+        assert set(frozen['end_date']) == {'2024-12-31'}
+        assert set(frozen['months_analyzed']) == {24}
+
     @patch('stock_pipeline.historical_backtest._s3_client')
     @patch('stock_pipeline.historical_backtest.yf.Ticker')
-    def test_run_backtest_skips_failed_symbols(self, mock_ticker_class, mock_s3_client):
+    def test_run_backtest_stops_when_a_symbol_is_missing(self, mock_ticker_class, mock_s3_client, exports_dir):
         from stock_pipeline.historical_backtest import run_backtest
 
         mock_s3 = MagicMock()
@@ -210,7 +216,7 @@ class TestRunBacktest:
             call_count[0] += 1
             t = MagicMock()
             if symbol in ('CRM', 'ORCL'):
-                t.history.return_value = pd.DataFrame()  # empty → ValueError → skipped
+                t.history.return_value = pd.DataFrame()  # empty → ValueError → missing
             else:
                 np.random.seed(call_count[0])
                 t.history.return_value = self._build_yfinance_df()
@@ -218,10 +224,9 @@ class TestRunBacktest:
 
         mock_ticker_class.side_effect = fake_ticker_partial
 
-        df = run_backtest()
-
-        assert len(df) <= 10
-        assert len(df) >= 1
+        with pytest.raises(RuntimeError, match="CRM, ORCL"):
+            run_backtest()
+        assert not (exports_dir / 'category_results.json').exists()  # saved results untouched
 
     @patch('stock_pipeline.historical_backtest._s3_client')
     @patch('stock_pipeline.historical_backtest.yf.Ticker')

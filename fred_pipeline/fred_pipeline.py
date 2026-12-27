@@ -29,9 +29,9 @@ import pandas as pd
 from config import GLUE_DATABASE, ATHENA_WORKGROUP, FRED_SERIES, FRED_SCHEMA
 from utils import (
     _s3_client, _athena_client, get_date_str, s3_read_json,
-    s3_write_json, s3_write_parquet, partition_exists, log_failure,
+    s3_write_json, s3_write_parquet, log_failure,
 )
-from monitoring.data_quality import validate_fred_data
+from monitoring.data_quality import DataQualityError, validate_fred_data
 
 logger = logging.getLogger(__name__)
 
@@ -139,12 +139,15 @@ def transform_fred_data():
 
     # Validate per series
     records_df = pd.DataFrame(records)
+    problems = []
     for sid in records_df['series_id'].unique():
         series_df = records_df[records_df['series_id'] == sid]
         result = validate_fred_data(series_df, sid)
         if not result['valid']:
-            for err in result['errors']:
-                logger.error(f"FRED data quality error [{sid}]: {err}")
+            problems.extend(f"{sid}: {err}" for err in result['errors'])
+    if problems:
+        # Stop here: the load replaces good data, so bad data must not reach it
+        raise DataQualityError("; ".join(problems))
 
     transformed_key = f"tmp/fred/transformed/{get_date_str()}.json"
     s3_write_json(s3, bucket, transformed_key, records)
@@ -166,10 +169,8 @@ def load_to_s3():
     athena = _athena_client()
 
     for (series_id, year), partition_records in partitions.items():
-        prefix = f"macro_indicators/series={series_id}/year={year}/"
-        if partition_exists(s3, bucket, prefix):
-            logger.warning(f"Partition {prefix} already exists — skipping to avoid duplicate")
-            continue
+        # Same key every run: each run pulls the full history, so this picks up new
+        # months and FRED revisions, and a rerun cannot duplicate rows
         key = f"macro_indicators/series={series_id}/year={year}/data.parquet"
         s3_write_parquet(s3, bucket, key, partition_records, schema=FRED_SCHEMA)
         logger.info(f"Written {len(partition_records)} records to s3://{bucket}/{key}")

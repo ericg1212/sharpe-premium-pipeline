@@ -141,10 +141,17 @@ class TestTransformFredData:
                       'year', 'month', 'value', 'extracted_at']:
             assert field in record
 
-    def test_raises_on_missing_raw_data(self, s3_client):
-        """No raw key seeded → ClientError (NoSuchKey)."""
+    def test_raises_on_missing_or_bad_raw_data(self, s3_client):
+        """No raw key seeded → ClientError (NoSuchKey). An impossible value → nothing is passed to the load."""
         with pytest.raises(ClientError):
             transform_fred_data()
+
+        date_str = datetime.now().strftime('%Y-%m-%d')
+        bad = {'GS10': {**RAW_FRED['GS10'], 'observations': [{'date': '2023-01-01', 'value': '388'}]}}
+        s3_client.put_object(Bucket='test-bucket', Key=f'tmp/fred/raw/{date_str}.json', Body=json.dumps(bad))
+        with pytest.raises(Exception, match='GS10 value out of range'):
+            transform_fred_data()
+        assert s3_client.list_objects_v2(Bucket='test-bucket', Prefix='tmp/fred/transformed/')['KeyCount'] == 0
 
 
 # ── load_to_s3 tests ───────────────────────────────────────────────────────────
@@ -172,13 +179,25 @@ class TestLoadFredToS3:
         assert any('series=UNRATE' in k and 'year=2023' in k for k in keys)
 
     def test_one_file_per_series_year_partition(self, s3_transformed_fred):
-        """GS10/2023 and UNRATE/2023 → 2 separate S3 files."""
+        """GS10/2023 and UNRATE/2023 → 2 separate S3 files, and a later run updates them in place."""
+        load_to_s3()
+        march = {**TRANSFORMED_RECORDS[0], 'date': '2023-03-01', 'month': 3, 'value': 3.66}
+        date_str = datetime.now().strftime('%Y-%m-%d')
+        s3_transformed_fred.put_object(
+            Bucket='test-bucket', Key=f'tmp/fred/transformed/{date_str}.json',
+            Body=json.dumps(TRANSFORMED_RECORDS + [march]),
+        )
         load_to_s3()
 
         objects = s3_transformed_fred.list_objects_v2(
             Bucket='test-bucket', Prefix='macro_indicators/'
         )
         assert len(objects['Contents']) == 2
+        body = s3_transformed_fred.get_object(
+            Bucket='test-bucket', Key='macro_indicators/series=GS10/year=2023/data.parquet'
+        )['Body'].read()
+        months = [r['month'] for r in pq.read_table(io.BytesIO(body)).to_pylist()]
+        assert months == [1, 2, 3]  # the new month arrived, nothing repeated
 
     def test_output_is_parquet_with_required_fields(self, s3_transformed_fred):
         """S3 file is valid Parquet containing series_id and value columns."""
