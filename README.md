@@ -18,21 +18,25 @@
 ## Architecture
 
 ```mermaid
-%%{init: {"theme":"base","flowchart":{"curve":"basis","nodeSpacing":18,"rankSpacing":24,"padding":6,"diagramPadding":4},"themeVariables":{"fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","fontSize":"13px","textColor":"#E8EEF6","primaryTextColor":"#E8EEF6","lineColor":"#8FA3BF","edgeLabelBackground":"#16263D","clusterBkg":"#0F1B2D","clusterBorder":"#33475F","titleColor":"#E8EEF6"}}}%%
-flowchart LR
+%%{init: {"theme":"base","fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","flowchart":{"curve":"basis","nodeSpacing":22,"rankSpacing":30,"padding":8,"diagramPadding":4,"wrappingWidth":300},"themeVariables":{"fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","fontSize":"13px","textColor":"#E8EEF6","primaryTextColor":"#E8EEF6","lineColor":"#8FA3BF","edgeLabelBackground":"#16263D","clusterBkg":"#0F1B2D","clusterBorder":"#33475F","titleColor":"#E8EEF6"}}}%%
+flowchart TB
     classDef src fill:#16263D,stroke:#56B4E9,stroke-width:2px,color:#E8EEF6
     classDef proc fill:#16263D,stroke:#009E73,stroke-width:2px,color:#E8EEF6
-    classDef ai fill:#16263D,stroke:#E69F00,stroke-width:2px,color:#E8EEF6
+    classDef gate fill:#16263D,stroke:#E69F00,stroke-width:2px,color:#E8EEF6
+    classDef key fill:#E69F00,stroke:#E69F00,stroke-width:2px,color:#0F1B2D
     classDef out fill:#16263D,stroke:#D55E00,stroke-width:2px,color:#E8EEF6
     classDef orch fill:#16263D,stroke:#8FA3BF,stroke-width:1.5px,stroke-dasharray:4 3,color:#E8EEF6
-    A["Alpha Vantage · SEC EDGAR<br/>FRED · Yahoo Finance"] --> B["Airflow<br/>5 DAGs"]
-    B --> C[("S3<br/>Parquet, Hive-partitioned")]
-    C --> D["Glue catalog<br/>Terraform"] --> E["Athena<br/>serverless SQL"] --> F["Power BI<br/>dashboard"]
+    A["Alpha Vantage<br/>SEC EDGAR · FRED"] --> Q{{"Quality checks"}} --> C[("S3 data lake<br/>partitioned Parquet")] --> E["Glue + Athena<br/>serverless SQL"]
+    Y["Yahoo Finance<br/>monthly prices"] --> H["<b>Sharpe backtest</b><br/>risk-adjusted returns"] --> X["Build vs. rent<br/>CSV exports"] --> V["Power BI<br/>dashboard"]
+    C -->|Fed funds rate| H
+    F["Airflow<br/>5 DAGs"] -.-> A & Y
 
-    class A src
-    class B orch
-    class C,D,E proc
-    class F out
+    class A,Y src
+    class C,E,X proc
+    class Q gate
+    class H key
+    class V out
+    class F orch
 ```
 
 ### How it works
@@ -83,7 +87,7 @@ The negative regimes (23 months) reflect the 2022–2023 Fed tightening cycle �
 ## Pipelines
 
 ### Stock Pipeline (`stock_pipeline/stock_pipeline.py`)
-Daily prices for the 10-stock universe — the raw input for Sharpe ratio calculation across every tier of the AI value chain.
+Daily prices for the 10-stock universe, kept in the lake for SQL. The Sharpe backtest uses monthly adjusted closes from Yahoo Finance.
 - **Stocks:** NVDA, MSFT, GOOGL, AMZN, META, CRM, ORCL, ADBE, AAPL, TSLA
 - **Source:** Alpha Vantage API (Global Quote)
 - **Schedule:** 5 PM ET Mon-Fri (after market close)
