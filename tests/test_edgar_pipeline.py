@@ -1,5 +1,6 @@
 """Tests for edgar_pipeline: _extract_annual_records, transform_fundamentals, load_to_s3."""
 
+import copy
 import io
 import json
 import pytest
@@ -147,14 +148,28 @@ class TestTransformFundamentals:
     """Tests for transform_fundamentals() — reads raw from S3, writes transformed to S3."""
 
     def test_produces_one_record_per_fiscal_year(self, s3_raw_edgar):
+        """A 10-K also carries prior years and single quarters under its own fiscal year; only its year counts."""
+        raw = copy.deepcopy(RAW_EDGAR)
+        for tag, prior, quarter in (
+            ('PaymentsToAcquirePropertyPlantAndEquipment', 32000000000, 7600000000),
+            ('RevenueFromContractWithCustomerExcludingAssessedTax', 116609000000, 40111000000),
+        ):
+            raw['META']['facts']['us-gaap'][tag]['units']['USD'] += [
+                {'fp': 'FY', 'form': '10-K', 'fy': 2023, 'val': prior,
+                 'start': '2022-01-01', 'end': '2022-12-31', 'filed': '2024-02-01'},
+                {'fp': 'FY', 'form': '10-K', 'fy': 2023, 'val': quarter,
+                 'start': '2023-10-01', 'end': '2023-12-31', 'filed': '2024-02-02'},
+            ]
+        date_str = datetime.now().strftime('%Y-%m-%d')
+        s3_raw_edgar.put_object(Bucket='test-bucket', Key=f'tmp/edgar/raw/{date_str}.json', Body=json.dumps(raw))
         transform_fundamentals()
 
-        date_str = datetime.now().strftime('%Y-%m-%d')
         obj = s3_raw_edgar.get_object(
             Bucket='test-bucket', Key=f'tmp/edgar/transformed/{date_str}.json'
         )
         records = json.loads(obj['Body'].read())
-        assert len(records) == 2
+        assert [(r['year'], r['capex_usd'], r['revenue_usd']) for r in records] == [
+            (2022, 32000000000, 116609000000), (2023, 37000000000, 134902000000)]
 
     def test_output_records_contain_required_fields(self, s3_raw_edgar):
         transform_fundamentals()
@@ -263,10 +278,19 @@ class TestTransformFundamentals:
         assert record['revenue_usd'] == 999000000000
         assert record['revenue_tag'] == 'Revenues'
 
-    def test_raises_on_missing_raw_data(self, s3_client):
-        """No raw key seeded in S3 → ClientError (NoSuchKey)."""
+    def test_raises_on_missing_or_bad_raw_data(self, s3_client):
+        """No raw key seeded in S3 → ClientError (NoSuchKey). Negative capex → nothing is passed to the load."""
         with pytest.raises(ClientError):
             transform_fundamentals()
+
+        bad = copy.deepcopy(RAW_EDGAR)
+        capex = bad['META']['facts']['us-gaap']['PaymentsToAcquirePropertyPlantAndEquipment']['units']['USD']
+        capex[0]['val'] = -1
+        date_str = datetime.now().strftime('%Y-%m-%d')
+        s3_client.put_object(Bucket='test-bucket', Key=f'tmp/edgar/raw/{date_str}.json', Body=json.dumps(bad))
+        with pytest.raises(Exception, match='capex < 0'):
+            transform_fundamentals()
+        assert s3_client.list_objects_v2(Bucket='test-bucket', Prefix='tmp/edgar/transformed/')['KeyCount'] == 0
 
 
 # ── load_to_s3 tests ───────────────────────────────────────────────────────────
@@ -283,13 +307,21 @@ class TestLoadEdgarToS3:
         assert objects['KeyCount'] >= 1
 
     def test_one_file_per_year_partition(self, s3_transformed_edgar):
-        """Two years of META data → two separate S3 files under fundamentals/."""
+        """Two years of META data → two separate S3 files under fundamentals/, updated in place by a later run."""
+        load_to_s3()
+        date_str = datetime.now().strftime('%Y-%m-%d')
+        restated = [{**r, 'capex_usd': r['capex_usd'] + 1} for r in TRANSFORMED_RECORDS]
+        s3_transformed_edgar.put_object(
+            Bucket='test-bucket', Key=f'tmp/edgar/transformed/{date_str}.json', Body=json.dumps(restated))
         load_to_s3()
 
         objects = s3_transformed_edgar.list_objects_v2(
             Bucket='test-bucket', Prefix='fundamentals/'
         )
         assert len(objects['Contents']) == 2
+        body = s3_transformed_edgar.get_object(
+            Bucket='test-bucket', Key='fundamentals/cik=0001326801/year=2023/data.parquet')['Body'].read()
+        assert [r['capex_usd'] for r in pq.read_table(io.BytesIO(body)).to_pylist()] == [37000000001]
 
     def test_output_is_parquet_with_required_fields(self, s3_transformed_edgar):
         """S3 file is valid Parquet containing symbol and capex_usd columns."""

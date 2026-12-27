@@ -25,9 +25,9 @@ import pandas as pd
 from config import EDGAR_CIKS, GLUE_DATABASE, ATHENA_WORKGROUP, EDGAR_SCHEMA
 from utils import (
     _s3_client, _athena_client, get_date_str, s3_read_json,
-    s3_write_json, s3_write_parquet, partition_exists, log_failure,
+    s3_write_json, s3_write_parquet, log_failure,
 )
-from monitoring.data_quality import validate_edgar_data
+from monitoring.data_quality import DataQualityError, validate_edgar_data
 
 logger = logging.getLogger(__name__)
 
@@ -71,6 +71,25 @@ def _extract_annual_records(facts, tag):
         f for f in filings
         if f.get('fp') == 'FY' and f.get('form') == '10-K'
     ]
+
+
+def _latest_by_fiscal_year(filings):
+    """One full-year record per fiscal year: {fy: filing}.
+
+    A 10-K repeats the two prior years for comparison, and EDGAR labels all three
+    with the fiscal year of the filing. The year that belongs to the filing is the
+    one with the latest period end.
+    """
+    by_year = {}
+    for f in filings:
+        if f.get('start'):
+            days = (datetime.fromisoformat(f['end']) - datetime.fromisoformat(f['start'])).days
+            if not 340 <= days <= 380:
+                continue  # a quarter reported inside the 10-K
+        best = by_year.get(f['fy'])
+        if best is None or (f['end'], f.get('filed') or '') > (best['end'], best.get('filed') or ''):
+            by_year[f['fy']] = f
+    return by_year
 
 
 # Task 1: Extract raw company facts from EDGAR for all 4 companies
@@ -148,11 +167,10 @@ def transform_fundamentals():
             )
 
         # Index revenue by fiscal year for easy lookup
-        revenue_by_year = {f['fy']: f['val'] for f in revenue_filings}
+        revenue_by_year = {fy: f['val'] for fy, f in _latest_by_fiscal_year(revenue_filings).items()}
 
         # Build one record per fiscal year
-        for filing in capex_filings:
-            year = filing['fy']
+        for year, filing in sorted(_latest_by_fiscal_year(capex_filings).items()):
             if year < 2020:
                 continue
 
@@ -183,8 +201,8 @@ def transform_fundamentals():
     if not validation_df.empty:
         result = validate_edgar_data(validation_df)
         if not result['valid']:
-            for err in result['errors']:
-                logger.error(f"EDGAR data quality error: {err}")
+            # Stop here: the load replaces good data, so bad data must not reach it
+            raise DataQualityError("; ".join(result['errors']))
 
     transformed_key = f"tmp/edgar/transformed/{date_str}.json"
     s3_write_json(s3, bucket, transformed_key, records)
@@ -206,10 +224,7 @@ def load_to_s3():
     athena = _athena_client()
 
     for (cik, year), partition_records in partitions.items():
-        prefix = f"fundamentals/cik={cik}/year={year}/"
-        if partition_exists(s3, bucket, prefix):
-            logger.warning(f"Partition {prefix} already exists — skipping to avoid duplicate")
-            continue
+        # Same key every run, so restated figures replace old ones and a rerun cannot duplicate rows
         key = f"fundamentals/cik={cik}/year={year}/data.parquet"
         s3_write_parquet(s3, bucket, key, partition_records, schema=EDGAR_SCHEMA)
         logger.info(f"Written {len(partition_records)} records to s3://{bucket}/{key}")

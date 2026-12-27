@@ -72,11 +72,11 @@ Risk-adjusted returns for 10 major tech stocks, December 2022 to March 2026 (39 
 
 **Limits:** one to three stocks per tier, so this is a directional signal, not a statistical result, and it does not show that building AI caused the returns. The window starts in December 2022, close to META's 2022 low, which favors the builders. The groups are a judgment call: Microsoft and Amazon also build some models of their own.
 
-`data/exports/` holds the frozen run behind these figures; re-running the backtest pulls newer months and changes the figures.
+`data/exports/` holds the frozen run behind these figures; re-running the backtest pulls newer months and changes the figures. To rerun the published window, set `BACKTEST_END=2026-04-01` (Yahoo can still restate past prices slightly).
 
 ### Does the Premium Hold Through Rate Cycles?
 
-Each month classified by FRED regime (GS10 vs. rolling mean, CPI YoY vs. 4%, UNRATE vs. 5.5%). This is a separate, longer analysis using trailing 12-month Sharpe ratios. The premium is positive in 36 of 62 months and negative in 26.
+Each month classified by FRED regime (GS10 vs. rolling mean, CPI YoY vs. 4%, UNRATE vs. 5.5%). This is a separate, longer analysis using trailing 12-month Sharpe ratios. The average premium is positive in three regimes covering 36 of the 62 months and negative in two covering 26.
 
 | Regime | Avg Builder Premium | Months |
 |--------|-------------------|--------|
@@ -117,7 +117,7 @@ Recomputes the builder premium after each market close. The figures above are th
 - **Schedule:** 5:30 PM Mon-Fri (30 min after stock pipeline)
 
 ### Monitor (`monitoring/pipeline_monitor.py`)
-Schedule-aware health checks across all pipelines — staleness thresholds vary by source cadence (daily/monthly/quarterly), with succeeded/failed symbol lists for targeted backfill. A failed quality check stops the stock load; for FRED and SEC data it is logged and the load continues.
+Schedule-aware health checks across all pipelines — staleness thresholds vary by source cadence (daily/monthly/quarterly), with succeeded/failed symbol lists for targeted backfill. A failed quality check stops the load for prices, FRED and SEC data, so bad data never replaces good data.
 
 ## Historical Backtest (`stock_pipeline/historical_backtest.py`)
 

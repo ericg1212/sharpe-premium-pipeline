@@ -39,17 +39,21 @@ logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
 
+# Set BACKTEST_END=2026-04-01 to rerun the published window. Unset, runs use every month to date.
+BACKTEST_END = os.getenv('BACKTEST_END') or None
+
+
 def get_dynamic_risk_free_rate(s3, bucket):
     """Load FEDFUNDS from S3 and return mean as decimal. Falls back to config RISK_FREE_RATE."""
     values = []
-    for year in range(2022, 2027):  # frozen at Q1 2026
+    for year in range(2022, 2027):  # frozen at 2026
         key = f"macro_indicators/series=FEDFUNDS/year={year}/data.parquet"
         try:
             obj = s3.get_object(Bucket=bucket, Key=key)
             table = pq.read_table(io.BytesIO(obj['Body'].read()))
             for row in table.to_pylist():
                 v = row.get('value')
-                if v is not None:
+                if v is not None and not (BACKTEST_END and row.get('date', '') >= BACKTEST_END):
                     values.append(float(v))
         except Exception:
             pass
@@ -66,13 +70,15 @@ def get_dynamic_risk_free_rate(s3, bucket):
 def fetch_monthly_prices(symbol):
     """Fetch monthly adjusted close prices from yfinance (3+ years, no API key required)."""
     ticker = yf.Ticker(symbol)
-    df = ticker.history(start='2022-12-01', interval='1mo', auto_adjust=True)
+    df = ticker.history(start='2022-12-01', end=BACKTEST_END, interval='1mo', auto_adjust=True)
 
     if df.empty:
         raise ValueError(f"No monthly data returned for {symbol}")
 
     df = df.reset_index()[['Date', 'Close']].rename(columns={'Date': 'date', 'Close': 'close'})
     df['date'] = pd.to_datetime(df['date']).dt.tz_localize(None)
+    if BACKTEST_END:
+        df = df[df['date'] < pd.Timestamp(BACKTEST_END)]
     df = df[df['date'] >= pd.Timestamp('2022-12-01')].sort_values('date').reset_index(drop=True)
 
     logger.info(f"{symbol}: fetched {len(df)} monthly data points")
@@ -164,6 +170,11 @@ def run_backtest():
 
     if not results:
         raise Exception("No backtest results generated")
+
+    # A group average over fewer stocks looks like a normal result, so save nothing instead
+    missing = sorted(set(STOCKS) - {r['symbol'] for r in results})
+    if missing:
+        raise RuntimeError(f"Backtest incomplete, no data for {', '.join(missing)}; saved results left as they were")
 
     df = pd.DataFrame(results)
 
