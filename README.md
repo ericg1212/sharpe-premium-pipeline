@@ -35,7 +35,7 @@ flowchart TB
     C --->|Fed funds rate| H["<b>Sharpe backtest</b><br/>risk-adjusted returns"]
     Y["Yahoo Finance<br/>monthly prices"] --> H
     E ~~~ H
-    H --> X["Build vs. rent<br/>CSV exports"] --> V["Power BI<br/>dashboard"]
+    H --> X["Build vs. rent<br/>+ capex efficiency"] --> V["Power BI<br/>dashboard"]
 
     class P,M,T,Y src
     class C,E,X proc
