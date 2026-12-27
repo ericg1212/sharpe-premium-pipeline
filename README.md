@@ -18,7 +18,7 @@
 ## Architecture
 
 ```mermaid
-%%{init: {"theme":"base","fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","flowchart":{"curve":"basis","nodeSpacing":22,"rankSpacing":30,"padding":8,"diagramPadding":4,"wrappingWidth":300},"themeVariables":{"fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","fontSize":"13px","textColor":"#E8EEF6","primaryTextColor":"#E8EEF6","lineColor":"#8FA3BF","edgeLabelBackground":"#16263D","clusterBkg":"#0F1B2D","clusterBorder":"#33475F","titleColor":"#E8EEF6"}}}%%
+%%{init: {"theme":"base","fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","flowchart":{"curve":"linear","nodeSpacing":22,"rankSpacing":30,"padding":8,"diagramPadding":4,"wrappingWidth":300},"themeVariables":{"fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","fontSize":"13px","textColor":"#E8EEF6","primaryTextColor":"#E8EEF6","lineColor":"#8FA3BF","edgeLabelBackground":"#16263D","clusterBkg":"#0F1B2D","clusterBorder":"#33475F","titleColor":"#E8EEF6"}}}%%
 flowchart TB
     classDef src fill:#16263D,stroke:#56B4E9,stroke-width:2px,color:#E8EEF6
     classDef proc fill:#16263D,stroke:#009E73,stroke-width:2px,color:#E8EEF6
@@ -26,12 +26,18 @@ flowchart TB
     classDef key fill:#E69F00,stroke:#E69F00,stroke-width:2px,color:#0F1B2D
     classDef out fill:#16263D,stroke:#D55E00,stroke-width:2px,color:#E8EEF6
     classDef orch fill:#16263D,stroke:#8FA3BF,stroke-width:1.5px,stroke-dasharray:4 3,color:#E8EEF6
-    A["Alpha Vantage<br/>SEC EDGAR · FRED"] --> Q{{"Quality checks"}} --> C[("S3 data lake<br/>partitioned Parquet")] --> E["Glue + Athena<br/>serverless SQL"]
-    Y["Yahoo Finance<br/>monthly prices"] --> H["<b>Sharpe backtest</b><br/>risk-adjusted returns"] --> X["Build vs. rent<br/>CSV exports"] --> V["Power BI<br/>dashboard"]
-    C -->|Fed funds rate| H
-    F["Airflow<br/>5 DAGs"] -.-> A & Y
+    P["Alpha Vantage<br/>daily prices"]
+    F["Airflow<br/>5 DAGs"] -.-> M["FRED<br/>macro data"]
+    F -.-> P
+    F -.-> T["SEC EDGAR<br/>10-K filings"]
+    P & M & T --> Q{{"Quality checks"}} --> C[("S3 data lake<br/>partitioned Parquet")]
+    C --> E["Glue + Athena<br/>serverless SQL"]
+    C --->|Fed funds rate| H["<b>Sharpe backtest</b><br/>risk-adjusted returns"]
+    Y["Yahoo Finance<br/>monthly prices"] --> H
+    E ~~~ H
+    H --> X["Build vs. rent<br/>CSV exports"] --> V["Power BI<br/>dashboard"]
 
-    class A,Y src
+    class P,M,T,Y src
     class C,E,X proc
     class Q gate
     class H key
