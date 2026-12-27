@@ -18,37 +18,35 @@
 ## Architecture
 
 ```mermaid
-%%{init: {"theme":"base","flowchart":{"curve":"basis","nodeSpacing":18,"rankSpacing":30,"wrappingWidth":360,"padding":8,"diagramPadding":6,"subGraphTitleMargin":{"top":6,"bottom":14}},"themeVariables":{"fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","fontSize":"13px","textColor":"#E8EEF6","primaryTextColor":"#E8EEF6","lineColor":"#8FA3BF","edgeLabelBackground":"#16263D","clusterBkg":"#0F1B2D","clusterBorder":"#33475F","titleColor":"#E8EEF6"}}}%%
+%%{init: {"theme":"base","fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","flowchart":{"curve":"linear","nodeSpacing":28,"rankSpacing":34,"padding":12,"wrappingWidth":320,"subGraphTitleMargin":{"top":6,"bottom":10}},"themeVariables":{"fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","fontSize":"14px","primaryTextColor":"#E8EEF6","textColor":"#E8EEF6","lineColor":"#8FA3BF","edgeLabelBackground":"#0F1B2D","clusterBkg":"#0F1B2D","clusterBorder":"#33475F","titleColor":"#9FB3CC"}}}%%
 flowchart TB
-    classDef src fill:#16263D,stroke:#56B4E9,stroke-width:2px,color:#E8EEF6
-    classDef proc fill:#16263D,stroke:#009E73,stroke-width:2px,color:#E8EEF6
-    classDef gate fill:#16263D,stroke:#E69F00,stroke-width:2px,color:#E8EEF6
-    classDef hero fill:#E69F00,stroke:#E69F00,stroke-width:2px,color:#0F1B2D
-    classDef out fill:#16263D,stroke:#D55E00,stroke-width:2px,color:#E8EEF6
-    classDef orch fill:#16263D,stroke:#8FA3BF,stroke-width:1.5px,stroke-dasharray:4 3,color:#E8EEF6
+    classDef step fill:#1B2D47,stroke:#4A6385,stroke-width:1px,color:#E8EEF6
+    classDef gate fill:#1B2D47,stroke:#E69F00,stroke-width:2px,color:#E8EEF6
+    classDef key fill:#E69F00,stroke:#E69F00,color:#0F1B2D
+    classDef result fill:#1B2D47,stroke:#56B4E9,stroke-width:2px,color:#E8EEF6
 
-    subgraph LAKE["Airflow · 3 ingest DAGs"]
-        A["Alpha Vantage · daily<br/>SEC EDGAR · quarterly<br/>FRED · monthly"] --> Q{{"Data checks<br/>a bad price stops the stock load"}}
-        Q --> C["S3 Parquet · partitioned<br/>schema enforced on write"]
-        C --> E["Glue + Athena<br/>SQL over the lake"]
-        C -.-> M["Airflow monitor DAG<br/>freshness limit per feed"]
+    subgraph S1["1 · INGEST · 3 Airflow DAGs"]
+        direction LR
+        A["Prices<br/>Alpha Vantage, daily"] ~~~ B["10-K filings<br/>SEC EDGAR, quarterly"] ~~~ C["Macro rates<br/>FRED, monthly"]
     end
-
-    subgraph AN["Airflow · analysis DAG, weekdays after the close"]
-        Y["Yahoo Finance<br/>monthly adjusted prices"] --> H["<b>Risk-adjusted, not raw returns</b><br/>Sharpe ratio for 10 stocks in 5 tiers<br/>over the Fed funds rate"]
-        H --> X["Build vs. rent + capex analysis<br/>CSV exports"]
-        X --> V["Power BI dashboard"]
+    subgraph S2["2 · STORE · AWS, defined in Terraform"]
+        direction LR
+        Q{{"Quality checks"}} --> L[("S3 data lake<br/>partitioned Parquet")] --> G["Glue + Athena<br/>serverless SQL"]
     end
+    subgraph S3["3 · ANALYZE · Airflow DAG, after market close"]
+        direction LR
+        Y["Monthly prices<br/>Yahoo Finance"] --> K["<b>Sharpe backtest</b><br/>risk-adjusted, 10 stocks"] --> V["Build vs. rent<br/>+ capex efficiency"]
+    end
+    subgraph S4["4 · SERVE"]
+        direction LR
+        E["CSV exports"] --> W["Power BI"] ~~~ R["<b>Builders 1.77 vs. renters 0.92</b><br/>directional, two companies each"]
+    end
+    S1 --> S2 -->|Fed funds rate| S3 --> S4
 
-    C -->|Fed funds rate| H
-    X --> P["<b>AI builders 1.77 · AI renters 0.92</b><br/>+92%, directional<br/>two companies per group"]
-
-    class A,Y src
-    class C,E,X,V proc
+    class A,B,C,L,G,Y,V,E,W step
     class Q gate
-    class H hero
-    class P out
-    class M orch
+    class K key
+    class R result
 ```
 
 ### How it works
