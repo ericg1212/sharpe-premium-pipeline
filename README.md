@@ -26,19 +26,17 @@ flowchart TB
     classDef key fill:#E69F00,stroke:#E69F00,stroke-width:2px,color:#0F1B2D
     classDef out fill:#16263D,stroke:#D55E00,stroke-width:2px,color:#E8EEF6
     classDef orch fill:#16263D,stroke:#8FA3BF,stroke-width:1.5px,stroke-dasharray:4 3,color:#E8EEF6
-    P["Alpha Vantage<br/>daily prices"]
-    F["Airflow<br/>5 DAGs"] -.-> M["FRED<br/>macro data"]
-    F -.-> P
+    F["Airflow<br/>5 DAGs"] -.-> P["Alpha Vantage<br/>daily prices"]
+    F -.-> M["FRED<br/>macro data"]
     F -.-> T["SEC EDGAR<br/>10-K filings"]
-    P & M & T --> Q{{"Quality checks"}} --> C[("S3 data lake<br/>partitioned Parquet")]
-    C --> E["Glue + Athena<br/>serverless SQL"]
-    C --->|"Fed funds rate<br/>(risk-free return)"| H["<b>Sharpe backtest</b><br/>risk-adjusted returns"]
-    Y["Yahoo Finance<br/>monthly prices"] --> H
-    E ~~~ H
-    H --> X["Build vs. rent<br/>+ capex efficiency"] --> V["Power BI<br/>dashboard"]
+    P & M & T --> Q{{"Quality checks<br/>ranges, missing values"}}
+    Q --> C[("S3 data lake<br/>SQL via Glue + Athena")]
+    C -->|"Fed funds rate<br/>(risk-free return)"| H["<b>Sharpe backtest</b><br/>Yahoo monthly prices"]
+    H --> X["Build vs. rent<br/>average Sharpe by group"] & Z["Capex efficiency<br/>Sharpe vs. AI spend"]
+    X & Z --> V["Power BI<br/>dashboard"]
 
-    class P,M,T,Y src
-    class C,E,X proc
+    class P,M,T src
+    class C,X,Z proc
     class Q gate
     class H key
     class V out
