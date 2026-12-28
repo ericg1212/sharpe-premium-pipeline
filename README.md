@@ -18,7 +18,7 @@
 ## Architecture
 
 ```mermaid
-%%{init: {"theme":"base","fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","flowchart":{"curve":"linear","nodeSpacing":22,"rankSpacing":30,"padding":8,"diagramPadding":4,"wrappingWidth":300},"themeVariables":{"fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","fontSize":"13px","textColor":"#E8EEF6","primaryTextColor":"#E8EEF6","lineColor":"#8FA3BF","edgeLabelBackground":"#16263D","clusterBkg":"#0F1B2D","clusterBorder":"#33475F","titleColor":"#E8EEF6"}}}%%
+%%{init: {"theme":"base","fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","flowchart":{"curve":"linear","nodeSpacing":22,"rankSpacing":30,"padding":8,"diagramPadding":20,"wrappingWidth":300},"themeVariables":{"fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","fontSize":"13px","textColor":"#E8EEF6","primaryTextColor":"#E8EEF6","lineColor":"#8FA3BF","edgeLabelBackground":"#16263D","clusterBkg":"#0F1B2D","clusterBorder":"#33475F","titleColor":"#E8EEF6"}}}%%
 flowchart TB
     classDef src fill:#16263D,stroke:#4A8FC2,stroke-width:2px,color:#E8EEF6
     classDef proc fill:#16263D,stroke:#34997C,stroke-width:2px,color:#E8EEF6
@@ -26,21 +26,21 @@ flowchart TB
     classDef key fill:#92631E,stroke:#92631E,stroke-width:2px,color:#FFFFFF
     classDef out fill:#16263D,stroke:#B56B4C,stroke-width:2px,color:#E8EEF6
     classDef orch fill:#16263D,stroke:#8FA3BF,stroke-width:1.5px,stroke-dasharray:4 3,color:#E8EEF6
-    F["Airflow<br/>5 DAGs"] -.-> P["Alpha Vantage<br/>daily prices"]
-    F -.-> M["FRED<br/>macro data"]
-    F -.-> T["SEC EDGAR<br/>10-K filings"]
-    P & M & T --> Q{{"Quality checks<br/>ranges, missing values"}}
-    Q --> C[("S3 data lake, built by Terraform<br/>SQL via Glue + Athena")]
-    C -->|"Fed funds rate<br/>(risk-free return)"| H["<b>Sharpe backtest</b><br/>Yahoo monthly prices"]
-    H --> X["Build vs. rent<br/>average Sharpe by group"] & Z["Capex efficiency<br/>Sharpe vs. AI spend"]
+    F["Airflow<br/>runs 5 DAGs"] -.-> P["Alpha Vantage<br/>daily prices"]
+    F -.-> M["FRED<br/>&nbsp;&nbsp;&nbsp;macro data&nbsp;&nbsp;&nbsp;"]
+    F -.-> E["&nbsp;&nbsp;&nbsp;SEC EDGAR&nbsp;&nbsp;&nbsp;<br/>10-K filings"]
+    P & M & E --> Q{{"<b>Quality checks</b><br/>ranges, missing values"}}
+    Q --> C[("<b>S3 data lake, built by Terraform</b><br/>SQL via Glue + Athena")]
+    C -->|"Fed funds rate"| H["<b>Sharpe backtest</b><br/>Yahoo monthly prices"]
+    H --> X["<b>Build vs. rent</b><br/>average Sharpe by group"]
+    H --> Z["<b>Capex efficiency</b><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sharpe vs. AI spend&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
     X & Z --> V["Power BI<br/>dashboard"]
-
-    class P,M,T src
-    class C,X,Z proc
+    class F orch
+    class P,M,E src
     class Q gate
+    class C,X,Z proc
     class H key
     class V out
-    class F orch
 ```
 
 ### How it works
