@@ -1,6 +1,6 @@
 # Sharpe Premium: Own the Model, Own the Returns
 
-[![CI](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml) [![CodeQL](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml) ![Tests](https://img.shields.io/badge/Tests-184-0072B2?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.12-E69F00?style=flat-square&logo=python&logoColor=white) ![Airflow](https://img.shields.io/badge/Airflow-5%20DAGs-D55E00?style=flat-square&logo=apacheairflow&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-S3%20·%20Glue%20·%20Athena-56B4E9?style=flat-square) ![Terraform](https://img.shields.io/badge/Terraform-IaC-CC79A7?style=flat-square&logo=terraform&logoColor=white) ![License](https://img.shields.io/badge/License-MIT-000000?style=flat-square)
+[![CI](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/ci.yml) [![CodeQL](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/ericg1212/sharpe-premium-pipeline/actions/workflows/codeql.yml) ![Tests](https://img.shields.io/badge/Tests-184-2E6A96?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.12-92631E?style=flat-square&logo=python&logoColor=white) ![Airflow](https://img.shields.io/badge/Airflow-5%20DAGs-92631E?style=flat-square&logo=apacheairflow&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-S3%20·%20Glue%20·%20Athena-2E6A96?style=flat-square) ![Terraform](https://img.shields.io/badge/Terraform-IaC-2E6A96?style=flat-square&logo=terraform&logoColor=white) ![License](https://img.shields.io/badge/License-MIT-000000?style=flat-square)
 
 ### At a glance
 
@@ -20,11 +20,11 @@
 ```mermaid
 %%{init: {"theme":"base","fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","flowchart":{"curve":"linear","nodeSpacing":22,"rankSpacing":30,"padding":8,"diagramPadding":4,"wrappingWidth":300},"themeVariables":{"fontFamily":"Segoe UI, Helvetica, Arial, sans-serif","fontSize":"13px","textColor":"#E8EEF6","primaryTextColor":"#E8EEF6","lineColor":"#8FA3BF","edgeLabelBackground":"#16263D","clusterBkg":"#0F1B2D","clusterBorder":"#33475F","titleColor":"#E8EEF6"}}}%%
 flowchart TB
-    classDef src fill:#16263D,stroke:#56B4E9,stroke-width:2px,color:#E8EEF6
-    classDef proc fill:#16263D,stroke:#009E73,stroke-width:2px,color:#E8EEF6
-    classDef gate fill:#16263D,stroke:#E69F00,stroke-width:2px,color:#E8EEF6
-    classDef key fill:#E69F00,stroke:#E69F00,stroke-width:2px,color:#0F1B2D
-    classDef out fill:#16263D,stroke:#D55E00,stroke-width:2px,color:#E8EEF6
+    classDef src fill:#16263D,stroke:#4A8FC2,stroke-width:2px,color:#E8EEF6
+    classDef proc fill:#16263D,stroke:#34997C,stroke-width:2px,color:#E8EEF6
+    classDef gate fill:#16263D,stroke:#B9853A,stroke-width:2px,color:#E8EEF6
+    classDef key fill:#92631E,stroke:#92631E,stroke-width:2px,color:#FFFFFF
+    classDef out fill:#16263D,stroke:#B56B4C,stroke-width:2px,color:#E8EEF6
     classDef orch fill:#16263D,stroke:#8FA3BF,stroke-width:1.5px,stroke-dasharray:4 3,color:#E8EEF6
     F["Airflow<br/>5 DAGs"] -.-> P["Alpha Vantage<br/>daily prices"]
     F -.-> M["FRED<br/>macro data"]
