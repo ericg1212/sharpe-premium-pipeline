@@ -27,13 +27,13 @@ flowchart TB
     classDef out fill:#16263D,stroke:#B56B4C,stroke-width:2px,color:#E8EEF6
     classDef orch fill:#16263D,stroke:#8FA3BF,stroke-width:1.5px,stroke-dasharray:4 3,color:#E8EEF6
     F["Airflow<br/>runs 5 DAGs"] -.-> P["Alpha Vantage<br/>daily prices"]
-    F -.-> M["FRED<br/>&nbsp;&nbsp;&nbsp;macro data&nbsp;&nbsp;&nbsp;"]
-    F -.-> E["&nbsp;&nbsp;&nbsp;SEC EDGAR&nbsp;&nbsp;&nbsp;<br/>10-K filings"]
+    F -.-> M["FRED<br/>&nbsp;&nbsp;&nbsp;macro data&nbsp;&nbsp;&nbsp;&zwnj;"]
+    F -.-> E["&nbsp;&nbsp;&nbsp;SEC EDGAR&nbsp;&nbsp;&nbsp;&zwnj;<br/>10-K filings"]
     P & M & E --> Q{{"<b>Quality checks</b><br/>ranges, missing values"}}
     Q --> C[("<b>S3 data lake, built by Terraform</b><br/>SQL via Glue + Athena")]
     C -->|"Fed funds rate"| H["<b>Sharpe backtest</b><br/>Yahoo monthly prices"]
     H --> X["<b>Build vs. rent</b><br/>average Sharpe by group"]
-    H --> Z["<b>Capex efficiency</b><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sharpe vs. AI spend&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    H --> Z["<b>Capex efficiency</b><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sharpe vs. AI spend&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&zwnj;"]
     X & Z --> V["Power BI<br/>dashboard"]
     class F orch
     class P,M,E src
