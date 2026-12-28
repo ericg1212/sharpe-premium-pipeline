@@ -30,7 +30,7 @@ flowchart TB
     F -.-> M["FRED<br/>macro data"]
     F -.-> T["SEC EDGAR<br/>10-K filings"]
     P & M & T --> Q{{"Quality checks<br/>ranges, missing values"}}
-    Q --> C[("S3 data lake<br/>SQL via Glue + Athena")]
+    Q --> C[("S3 data lake, built by Terraform<br/>SQL via Glue + Athena")]
     C -->|"Fed funds rate<br/>(risk-free return)"| H["<b>Sharpe backtest</b><br/>Yahoo monthly prices"]
     H --> X["Build vs. rent<br/>average Sharpe by group"] & Z["Capex efficiency<br/>Sharpe vs. AI spend"]
     X & Z --> V["Power BI<br/>dashboard"]
